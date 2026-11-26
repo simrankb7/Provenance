@@ -1,0 +1,29 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Each user can access only their own museum.
+    match /users/{userId}/worlds/{worldId} {
+
+      // Allow reading personal museum collections.
+      allow read: if request.auth != null
+        && request.auth.uid == userId;
+
+      // Allow creating and updating personal collections.
+      allow create, update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.ownerId == userId;
+
+      // Allow deleting personal collections.
+      allow delete: if request.auth != null
+        && request.auth.uid == userId;
+    }
+
+    // Deny access to any other database locations.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

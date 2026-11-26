@@ -1,0 +1,29 @@
+
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Each visitor has a private museum folder.
+    match /users/{userId}/worlds/{worldId}/artifacts/{fileName} {
+
+      // Only the owner can read their artwork.
+      allow read: if request.auth != null
+                  && request.auth.uid == userId;
+
+      // Only the owner can upload images.
+      // Accept PNG or JPEG, maximum 10 MB.
+      allow create: if request.auth != null
+                    && request.auth.uid == userId
+                    && request.resource.size < 10 * 1024 * 1024
+                    && request.resource.contentType.matches('image/(png|jpeg)');
+
+      // Only the owner can delete their images.
+      allow delete: if request.auth != null
+                    && request.auth.uid == userId;
+
+      // Do not allow overwriting existing files.
+      allow update: if false;
+    }
+  }
+}
