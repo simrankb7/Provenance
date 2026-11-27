@@ -126,6 +126,14 @@ export default function App() {
   const [enteringGrandHall, setEnteringGrandHall] =
     useState(false);
 
+  const [accountEntrance, setAccountEntrance] = useState(false);
+  const [accountEntranceRevealing, setAccountEntranceRevealing] =
+    useState(false);
+  const accountEntranceStartedAt = useRef(0);
+
+  const ACCOUNT_ENTRANCE_MIN_MS = 700;
+  const ACCOUNT_ENTRANCE_REVEAL_MS = 600;
+
   const worldsRef = useRef<MuseumWorld[]>([]);
 
   const saveTimers = useRef<
@@ -403,6 +411,11 @@ export default function App() {
     forgetOpenWorld(user.uid);
     restoredForUidRef.current = user.uid;
     clearPendingSaves();
+
+    accountEntranceStartedAt.current = Date.now();
+    setAccountEntranceRevealing(false);
+    setAccountEntrance(true);
+
     setFirebaseUser(user);
     setMode('account');
     setWorldsReadyForUid(null);
@@ -727,6 +740,7 @@ export default function App() {
       brightness: number;
       rotation: number;
       imageUrl?: string;
+      modelUrl?: string;
     }
   ) => {
     if (!activeWorld) return undefined;
@@ -772,6 +786,7 @@ export default function App() {
       slotId: input.slotId,
 
       ...(input.imageUrl ? { imageUrl: input.imageUrl } : {}),
+      ...(input.modelUrl ? { modelUrl: input.modelUrl } : {}),
 
       scale: Math.min(
         1,
@@ -936,7 +951,42 @@ export default function App() {
     firebaseUser !== null &&
     worldsReadyForUid !== firebaseUser.uid;
 
-  if (!authReady || restoringAccountWorld) {
+  useEffect(() => {
+    if (
+      !accountEntrance ||
+      accountEntranceRevealing ||
+      !authReady ||
+      restoringAccountWorld
+    ) {
+      return;
+    }
+
+    const elapsed = Date.now() - accountEntranceStartedAt.current;
+    const minimum = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 0
+      : ACCOUNT_ENTRANCE_MIN_MS;
+    const remaining = Math.max(0, minimum - elapsed);
+
+    const timer = window.setTimeout(() => {
+      setAccountEntranceRevealing(true);
+    }, remaining);
+
+    return () => window.clearTimeout(timer);
+  }, [accountEntrance, accountEntranceRevealing, authReady, restoringAccountWorld]);
+
+  useEffect(() => {
+    if (!accountEntranceRevealing) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const timer = window.setTimeout(() => {
+      setAccountEntrance(false);
+      setAccountEntranceRevealing(false);
+    }, reducedMotion ? 0 : ACCOUNT_ENTRANCE_REVEAL_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [accountEntranceRevealing]);
+
+  if (!authReady || (restoringAccountWorld && !accountEntrance)) {
     return (
       <div className="dream-app">
         <BrandLoadingOverlay
@@ -1077,6 +1127,24 @@ export default function App() {
             label="Entering the Grand Hall"
           />
         )}
+
+      {accountEntrance && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 99999,
+            opacity: accountEntranceRevealing ? 0 : 1,
+            transition: `opacity ${ACCOUNT_ENTRANCE_REVEAL_MS}ms ease-in-out`,
+            pointerEvents: 'auto'
+          }}
+        >
+          <BrandLoadingOverlay
+            variant="brief"
+            label="Opening your collection"
+          />
+        </div>
+      )}
 
       <ArchiveConfirmationDialog
         worldTitle={worldPendingArchive?.title ?? ''}
