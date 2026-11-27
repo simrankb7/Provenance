@@ -431,10 +431,12 @@
 
 .landing-last-door-opening span {
   position: absolute;
-  top: 11%;
-  font: 90px Georgia,serif;
-  color: #d4b58d66;
-  text-shadow: 0 0 55px #f5d9a9;
+  top: 62%;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 80px Georgia,serif;
+  color: #d4b58d88;
+  text-shadow: 0 0 45px #f5d9a966;
 }
 
 .landing-last-door-content {
@@ -927,9 +929,10 @@
   max-width: 1310px;
   margin: 0 auto clamp(42px, 5vw, 72px);
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(270px, .75fr);
-  gap: clamp(28px, 5vw, 88px);
-  align-items: center;
+  grid-template-columns: minmax(0, 540px) minmax(0, 440px);
+  column-gap: clamp(40px, 4vw, 64px);
+  justify-content: start;
+  align-items: end;
 }
 
 .cinematic-landing .landing-journey-head > div,
@@ -938,10 +941,10 @@
 }
 
 .cinematic-landing .landing-journey-head p {
-  max-width: 390px;
-  margin: 0;
-  font-size: clamp(17px, 1.6vw, 21px);
-  line-height: 1.55;
+  max-width: 420px;
+  margin: 0 0 12px;
+  font-size: 22px;
+  line-height: 1.6;
 }
 
 .cinematic-landing .landing-journey-steps {
@@ -993,16 +996,21 @@
 .cinematic-landing .landing-journey-steps h3 {
   max-width: 100%;
   margin: 0 0 15px;
-  font-size: clamp(28px, 2.55vw, 41px);
-  line-height: 1.15;
-  overflow-wrap: break-word;
+  font-size: clamp(28px, 2.2vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  overflow-wrap: normal;
 }
 
 .cinematic-landing .landing-journey-steps p {
   max-width: 100%;
   margin: 0;
-  font-size: 13px;
-  line-height: 1.85;
+  color: #d5c6d3;
+  font-family: var(--museum-font-display, Georgia, serif);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
 }
 
 /* Reveal the content within each card, not the card's geometry.
@@ -1033,10 +1041,12 @@
   .cinematic-landing .landing-journey-head {
     grid-template-columns: 1fr;
     gap: 23px;
+    align-items: start;
   }
 
   .cinematic-landing .landing-journey-head p {
     max-width: 680px;
+    margin: 0;
   }
 
   .cinematic-landing .landing-journey-steps {

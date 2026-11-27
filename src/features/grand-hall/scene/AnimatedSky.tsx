@@ -26,26 +26,26 @@ type Props = {
 
 
 const SKY_SETTINGS = {
-  farCloudSpeed: 0.012,
-  nearCloudSpeed: 0.028,
+  farCloudSpeed: 0.008,
+  nearCloudSpeed: 0.018,
 
-  cloudWaveSpeed: 0.35,
-  cloudWaveStrength: 0.008,
+  cloudWaveSpeed: 0.25,
+  cloudWaveStrength: 0.006,
 
-  atmosphericPulseSpeed: 0.2,
+  atmosphericPulseSpeed: 0.15,
 
   // Three star sizes, with most stars tiny and only a few noticeable ones.
-  smallStars: 720,
-  mediumStars: 240,
-  brightStars: 55,
-  smallStarPixelSize: 0.85,
-  mediumStarPixelSize: 1.3,
-  brightStarPixelSize: 1.85,
-  starOpacity: 0.82,
+  smallStars: 1100,
+  mediumStars: 340,
+  brightStars: 85,
+  smallStarPixelSize: 1.7,
+  mediumStarPixelSize: 2.6,
+  brightStarPixelSize: 4.0,
+  starOpacity: 0.98,
   starSphereRadius: 88.6,
 
   // Darker indigo-violet tint over the existing sky texture.
-  skyTintOpacity: 0.23,
+  skyTintOpacity: 0.10,
 };
 
 
@@ -101,9 +101,9 @@ const cloudFragmentShader = `
 
     // Subtle changing illumination.
     float illumination =
-      0.94 +
-      0.06 *
-      sin(uTime * 0.22 + uv.x * 8.0);
+      0.96 +
+      0.04 *
+      sin(uTime * 0.18 + uv.x * 8.0);
 
     cloud.rgb *= illumination;
     cloud.a *= uOpacity;
@@ -194,28 +194,50 @@ const starVertexShader = `
   varying float vVisibility;
 
   void main() {
-    float twinkle = 0.84 + 0.16 * sin(uTime * aSpeed + aPhase);
+    float twinkle =
+      0.88 + 0.12 * sin(uTime * aSpeed + aPhase);
+
     vColor = color * (aBrightness * twinkle);
     vVisibility = twinkle;
 
-    vec4 viewPosition = modelViewMatrix * vec4(position, 1.0);
-    gl_Position = projectionMatrix * viewPosition;
+    vec4 viewPosition =
+      modelViewMatrix * vec4(position, 1.0);
+
+    gl_Position =
+      projectionMatrix * viewPosition;
+
     gl_PointSize = uPixelSize;
   }
 `;
 
 const starFragmentShader = `
   uniform float uOpacity;
+
   varying vec3 vColor;
   varying float vVisibility;
 
   void main() {
     // Round points rather than square pixels (especially for bright stars).
-    float distanceFromCenter = length(gl_PointCoord - vec2(0.5));
-    float softEdge = 1.0 - smoothstep(0.29, 0.5, distanceFromCenter);
+    float distanceFromCenter =
+      length(gl_PointCoord - vec2(0.5));
+
+    float softEdge =
+      1.0 - smoothstep(0.30, 0.50, distanceFromCenter);
+
     if (softEdge <= 0.01) discard;
 
-    gl_FragColor = vec4(vColor, uOpacity * vVisibility * softEdge);
+    // Brighter centers with soft, naturally fading edges.
+    float core =
+      1.0 - smoothstep(0.0, 0.22, distanceFromCenter);
+
+    float brightness =
+      0.80 + core * 0.20;
+
+    gl_FragColor = vec4(
+      vColor * brightness,
+      uOpacity * vVisibility * softEdge
+    );
+
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }
@@ -228,10 +250,17 @@ type StarLayerProps = {
   animate: boolean;
 };
 
-function StarLayer({ count, pixelSize, seed, animate }: StarLayerProps) {
+function StarLayer({
+  count,
+  pixelSize,
+  seed,
+  animate,
+}: StarLayerProps) {
   const starsRef = useRef<Points>(null);
+
   const geometry = useMemo(() => {
     const result = new BufferGeometry();
+
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
     const phases = new Float32Array(count);
@@ -240,8 +269,11 @@ function StarLayer({ count, pixelSize, seed, animate }: StarLayerProps) {
 
     // Deterministic random placements: stars don't jump when the component rerenders.
     let value = seed;
+
     const random = () => {
-      value = (Math.imul(value, 1664525) + 1013904223) >>> 0;
+      value =
+        (Math.imul(value, 1664525) + 1013904223) >>> 0;
+
       return value / 4294967296;
     };
 
@@ -255,45 +287,85 @@ function StarLayer({ count, pixelSize, seed, animate }: StarLayerProps) {
 
     for (let i = 0; i < count; i++) {
       const longitude = random() * Math.PI * 2;
-      const y = random() * 2 - 1;
-      const horizontalRadius = Math.sqrt(1 - y * y);
-      const radius = SKY_SETTINGS.starSphereRadius;
 
-      positions[i * 3] = Math.cos(longitude) * horizontalRadius * radius;
-      positions[i * 3 + 1] = y * radius;
-      positions[i * 3 + 2] = Math.sin(longitude) * horizontalRadius * radius;
+      // Concentrate stars above the horizon, where they are visible
+      // through the Grand Hall's celestial dome.
+      const y = 0.12 + random() * 0.86;
 
-      const starColor = new Color(palette[Math.floor(random() * palette.length)]);
+      const horizontalRadius =
+        Math.sqrt(1 - y * y);
+
+      const radius =
+        SKY_SETTINGS.starSphereRadius;
+
+      positions[i * 3] =
+        Math.cos(longitude) * horizontalRadius * radius;
+
+      positions[i * 3 + 1] =
+        y * radius;
+
+      positions[i * 3 + 2] =
+        Math.sin(longitude) * horizontalRadius * radius;
+
+      const starColor = new Color(
+        palette[Math.floor(random() * palette.length)]
+      );
+
       colors[i * 3] = starColor.r;
       colors[i * 3 + 1] = starColor.g;
       colors[i * 3 + 2] = starColor.b;
 
-      brightnesses[i] = 0.68 + random() * 0.32;
+      brightnesses[i] = 0.75 + random() * 0.25;
       phases[i] = random() * Math.PI * 2;
-      speeds[i] = 0.4 + random() * 1.4;
+      speeds[i] = 0.3 + random() * 1.1;
     }
 
-    result.setAttribute('position', new BufferAttribute(positions, 3));
-    result.setAttribute('color', new BufferAttribute(colors, 3));
-    result.setAttribute('aPhase', new BufferAttribute(phases, 1));
-    result.setAttribute('aSpeed', new BufferAttribute(speeds, 1));
-    result.setAttribute('aBrightness', new BufferAttribute(brightnesses, 1));
+    result.setAttribute(
+      'position',
+      new BufferAttribute(positions, 3)
+    );
+
+    result.setAttribute(
+      'color',
+      new BufferAttribute(colors, 3)
+    );
+
+    result.setAttribute(
+      'aPhase',
+      new BufferAttribute(phases, 1)
+    );
+
+    result.setAttribute(
+      'aSpeed',
+      new BufferAttribute(speeds, 1)
+    );
+
+    result.setAttribute(
+      'aBrightness',
+      new BufferAttribute(brightnesses, 1)
+    );
+
     return result;
   }, [count, seed]);
 
-  const material = useMemo(() => new ShaderMaterial({
-    uniforms: {
-      uTime: { value: 0 },
-      uPixelSize: { value: pixelSize },
-      uOpacity: { value: SKY_SETTINGS.starOpacity },
-    },
-    vertexShader: starVertexShader,
-    fragmentShader: starFragmentShader,
-    transparent: true,
-    depthWrite: false,
-    fog: false,
-    toneMapped: false,
-  }), [pixelSize]);
+  const material = useMemo(
+    () => new ShaderMaterial({
+      uniforms: {
+        uTime: { value: 0 },
+        uPixelSize: { value: pixelSize },
+        uOpacity: {
+          value: SKY_SETTINGS.starOpacity,
+        },
+      },
+      vertexShader: starVertexShader,
+      fragmentShader: starFragmentShader,
+      transparent: true,
+      depthWrite: false,
+      fog: false,
+      toneMapped: false,
+    }),
+    [pixelSize]
+  );
 
   useEffect(() => () => {
     geometry.dispose();
@@ -302,8 +374,13 @@ function StarLayer({ count, pixelSize, seed, animate }: StarLayerProps) {
 
   useFrame((state, delta) => {
     if (!animate) return;
-    material.uniforms.uTime.value = state.clock.getElapsedTime();
-    if (starsRef.current) starsRef.current.rotation.y += delta * 0.0004;
+
+    material.uniforms.uTime.value =
+      state.clock.getElapsedTime();
+
+    if (starsRef.current) {
+      starsRef.current.rotation.y += delta * 0.0004;
+    }
   });
 
   return (
@@ -316,9 +393,26 @@ function StarLayer({ count, pixelSize, seed, animate }: StarLayerProps) {
 function AnimatedStars({ animate }: { animate: boolean }) {
   return (
     <group>
-      <StarLayer count={SKY_SETTINGS.smallStars} pixelSize={SKY_SETTINGS.smallStarPixelSize} seed={2152} animate={animate} />
-      <StarLayer count={SKY_SETTINGS.mediumStars} pixelSize={SKY_SETTINGS.mediumStarPixelSize} seed={8091} animate={animate} />
-      <StarLayer count={SKY_SETTINGS.brightStars} pixelSize={SKY_SETTINGS.brightStarPixelSize} seed={4377} animate={animate} />
+      <StarLayer
+        count={SKY_SETTINGS.smallStars}
+        pixelSize={SKY_SETTINGS.smallStarPixelSize}
+        seed={2152}
+        animate={animate}
+      />
+
+      <StarLayer
+        count={SKY_SETTINGS.mediumStars}
+        pixelSize={SKY_SETTINGS.mediumStarPixelSize}
+        seed={8091}
+        animate={animate}
+      />
+
+      <StarLayer
+        count={SKY_SETTINGS.brightStars}
+        pixelSize={SKY_SETTINGS.brightStarPixelSize}
+        seed={4377}
+        animate={animate}
+      />
     </group>
   );
 }
@@ -340,7 +434,9 @@ export function AnimatedSky({
 
     if (atmosphericRef.current) {
       const pulse =
-        Math.sin(time * SKY_SETTINGS.atmosphericPulseSpeed) * 0.035;
+        Math.sin(
+          time * SKY_SETTINGS.atmosphericPulseSpeed
+        ) * 0.025;
 
       atmosphericRef.current.color.setRGB(
         1 + pulse,
@@ -365,7 +461,7 @@ export function AnimatedSky({
       </mesh>
 
       {/* A translucent indigo-violet wash darkens the original sky gently. */}
-      <mesh renderOrder={1}>
+      <mesh>
         <sphereGeometry args={[88.88, 64, 40]} />
         <meshBasicMaterial
           color="#242445"
@@ -379,14 +475,16 @@ export function AnimatedSky({
       </mesh>
 
       {/* Fewer stars, with natural variation in color and apparent size. */}
-      {skyStars && <AnimatedStars animate={animate} />}
+      {skyStars && (
+        <AnimatedStars animate={animate} />
+      )}
 
       {/* Small distant clouds */}
       {skyCloudsFar && (
         <CloudLayer
           texture={skyCloudsFar}
           radius={88.1}
-          opacity={0.78}
+          opacity={0.60}
           speed={SKY_SETTINGS.farCloudSpeed}
           waveStrength={SKY_SETTINGS.cloudWaveStrength}
           animate={animate}
@@ -398,9 +496,11 @@ export function AnimatedSky({
         <CloudLayer
           texture={skyCloudsNear}
           radius={87.5}
-          opacity={0.88}
+          opacity={0.68}
           speed={SKY_SETTINGS.nearCloudSpeed}
-          waveStrength={SKY_SETTINGS.cloudWaveStrength * 1.8}
+          waveStrength={
+            SKY_SETTINGS.cloudWaveStrength * 1.8
+          }
           animate={animate}
         />
       )}
