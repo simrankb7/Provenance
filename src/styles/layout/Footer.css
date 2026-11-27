@@ -57,9 +57,10 @@
 
 .dream-footer-top p {
   margin: 0;
-  max-width: 470px;
-  font: 19px/1.5 var(--museum-font-display);
+  max-width: none;
+  font: 18px/1.5 var(--museum-font-display);
   color: #ddd0df;
+  white-space: nowrap;
 }
 
 .dream-footer-star {
