@@ -1,0 +1,33 @@
+/* Keyboard Accessibility */
+
+.dream-app button:focus-visible,
+.dream-app a:focus-visible,
+.dream-app input:focus-visible,
+.dream-app textarea:focus-visible {
+  outline: 2px solid #987ab6;
+  outline-offset: 3px;
+}
+
+/* Visible focus without relying on hover or animated effects. */
+
+.dream-app button:focus-visible,
+.dream-app input:focus-visible,
+.dream-app textarea:focus-visible,
+.dream-app summary:focus-visible {
+  outline: 2px solid #72598b;
+  outline-offset: 3px;
+}
+
+@media (prefers-contrast: more) {
+  .dream-page-head {
+    border-color: #e5c99b;
+  }
+
+  .dream-primary {
+    border-color: #241c30;
+  }
+
+  .dream-outline {
+    border-color: #66516a;
+  }
+}

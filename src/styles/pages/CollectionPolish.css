@@ -1,0 +1,252 @@
+/* Provenance - Personal Collection And Archive Design Shared typography, gutters, cards, and responsive rhythm. */
+
+.personal-museum,
+.archive-page-shell {
+  --collection-width: min(1450px, 100%);
+  background: #eee7e3;
+  color: var(--museum-ink, #332d40);
+  font-family: var(--museum-font-body, Manrope, sans-serif);
+}
+
+.personal-museum-hero,
+.personal-museum-collection,
+.personal-museum-bottom,
+.archive-hero,
+.archive-world-grid {
+  width: var(--collection-width);
+  max-width: 1450px;
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.personal-museum-hero,
+.archive-hero {
+  min-height: 350px;
+  border: 1px solid rgba(224, 193, 150, .56);
+  border-radius: 21px;
+  background: radial-gradient(ellipse at 95% 26%, rgba(125, 90, 140, .34), transparent 36%),
+              linear-gradient(117deg, #2e243a 0%, #41314e 64%, #2b2236 100%);
+  color: #f8ece1;
+  box-shadow: 0 23px 60px rgba(55, 39, 68, .12);
+}
+
+.personal-museum-hero h1,
+.archive-hero h1,
+.personal-museum-collection-head h2 {
+  font-family: var(--museum-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 400;
+  letter-spacing: -.036em;
+}
+
+.personal-museum-hero h1,
+.archive-hero h1 {
+  font-size: clamp(48px, 5.2vw, 76px);
+  line-height: 1.02;
+}
+
+.personal-museum-hero p,
+.archive-hero p {
+  font-family: var(--museum-font-body, Manrope, sans-serif);
+  font-size: clamp(13px, 1.13vw, 16px);
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+.personal-museum-world-card,
+.archive-trash-card,
+.archive-empty-state {
+  border-radius: 18px;
+  border: 1px solid #dfd0d3;
+  box-shadow: 0 15px 38px rgba(62, 44, 74, .065);
+  background: #faf6f3;
+}
+
+.personal-museum-world-card {
+  min-height: 425px;
+  transition: transform .26s ease, box-shadow .26s ease, border-color .26s ease;
+}
+
+.personal-museum-world-card:hover,
+.personal-museum-world-card:focus-within {
+  transform: translateY(-4px);
+  border-color: #c9ae92;
+  box-shadow: 0 23px 46px rgba(62, 44, 74, .14);
+}
+
+.personal-museum-world-info h3,
+.archive-trash-card h3 {
+  font-family: var(--museum-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 400;
+  letter-spacing: -.02em;
+}
+
+.personal-museum-world-card-actions {
+  border-top: 1px solid rgba(143, 116, 147, .15);
+  margin: 0 24px 0;
+  padding: 8px 0 12px;
+}
+
+.personal-museum-archive-button {
+  padding: 9px 10px;
+}
+
+.archive-hero {
+  min-height: 350px;
+  margin-bottom: 42px;
+}
+
+.archive-hero h1 {
+  max-width: 760px;
+  margin-bottom: 18px;
+}
+
+.archive-hero h1 em {
+  color: #dcc0df;
+}
+
+.archive-hero p {
+  max-width: 560px;
+  color: #e0d2de;
+}
+
+.archive-trash-card {
+  min-height: 240px;
+  padding: 28px;
+}
+
+.archive-trash-card h3 {
+  font-size: clamp(32px, 2.9vw, 43px);
+}
+
+.archive-trash-actions {
+  gap: 16px;
+}
+
+.archive-trash-actions button {
+  min-height: 38px;
+}
+
+.archive-world-grid {
+  gap: 21px;
+}
+
+.archive-empty-state {
+  min-height: 255px;
+}
+
+@media (max-width: 760px) {
+  .personal-museum-hero, .archive-hero {
+    min-height: 0;
+  }
+
+  .personal-museum-hero h1, .archive-hero h1 {
+    font-size: clamp(45px, 9vw, 65px);
+  }
+
+  .archive-hero {
+    margin-bottom: 26px;
+  }
+
+  .archive-hero-mark {
+    min-width: 48px;
+  }
+
+  .archive-trash-card {
+    padding: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .personal-museum-world-card {
+    transition: none;
+  }
+
+  .personal-museum-world-card:hover {
+    transform: none;
+  }
+}
+
+/* Signed-in pages share the grand entrance's cinematic finish. */
+
+.personal-museum, .archive-page-shell {
+  background: linear-gradient(180deg, #34273e 0, #59445c 90px, #ddd0d2 300px, #eee7e3 570px);
+  min-height: 100vh;
+}
+
+.personal-museum-hero, .archive-hero {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 78% 38%, rgba(180,137,174,.26), transparent 44%),
+              linear-gradient(116deg, rgba(38,27,49,.96), rgba(70,49,76,.95) 58%, rgba(45,33,55,.98));
+  box-shadow: 0 30px 70px rgba(35,24,43,.20), inset 0 1px 0 rgba(255,235,204,.12);
+}
+
+.personal-museum-hero::before, .archive-hero::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  pointer-events: none;
+  z-index: 0;
+  border: 1px solid rgba(220,185,140,.24);
+  border-radius: inherit;
+}
+
+.personal-museum-hero::after, .archive-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(145deg, transparent 32%, rgba(218,177,149,.055) 60%, transparent 80%);
+}
+
+.personal-museum-hero-content, .archive-hero-copy, .archive-hero-mark {
+  z-index: 1;
+}
+
+.personal-museum-hero, .archive-hero {
+  border-radius: 24px;
+}
+
+.personal-museum-world-card, .archive-trash-card {
+  border: 1px solid rgba(197,166,166,.5);
+  box-shadow: 0 18px 50px rgba(48,32,57,.11);
+}
+
+.personal-museum-collection-head, .personal-museum-bottom, .archive-world-grid {
+  position: relative;
+}
+
+.personal-museum-world-card .personal-museum-world-door {
+  border-bottom: 3px solid rgba(222,191,149,.48);
+}
+
+.personal-museum-world-card .personal-museum-world-info {
+  background: linear-gradient(180deg,#fcf7f2,#f3ebe9);
+}
+
+.archive-trash-card {
+  background: linear-gradient(145deg,#faf5f1,#f2eaeb);
+}
+
+.archive-trash-actions button {
+  border-radius: 8px;
+  padding: 9px 12px;
+  border: 1px solid #d9c8d1;
+}
+
+.archive-trash-actions button:hover {
+  background: #ede0e6;
+  text-decoration: none;
+}
+
+.archive-trash-card button.danger {
+  border-color: #e3c8cd;
+}
+
+@media(max-width:650px) {
+  .personal-museum,.archive-page-shell {
+    background: linear-gradient(180deg,#34273e,#eee7e3 370px);
+  }
+}

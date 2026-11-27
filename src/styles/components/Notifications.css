@@ -1,0 +1,33 @@
+/* Demo Mode And Error Messages */
+
+.dream-demo {
+  background: #eee9f6;
+  border-bottom: 1px solid #d6cde7;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 5vw;
+  font-size: 10px;
+  color: #61556a;
+  flex-wrap: wrap;
+}
+
+.dream-demo span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dream-error {
+  padding: 14px 5%;
+  background: #f8d9d9;
+  color: #6d2f3b;
+  display: flex;
+  justify-content: space-between;
+}
+
+.dream-error button {
+  background: none;
+  border: 0;
+  color: inherit;
+}

@@ -1,0 +1,150 @@
+/* World Editor */
+
+.dream-editor-box {
+  padding: 40px;
+  background: #fffdfa;
+  border: 1px solid #e4ddd9;
+  box-shadow: 0 15px 65px #60576c0d;
+}
+
+.dream-editor-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.dream-editor-top h2 {
+  font-size: 43px;
+  margin: 8px 0;
+}
+
+.dream-save-status {
+  color: #8c8090;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dream-switch {
+  display: flex;
+  gap: 7px;
+  padding: 5px;
+  background: #eee8ea;
+  margin: 25px 0 30px;
+  width: max-content;
+}
+
+.dream-switch button {
+  border: 0;
+  background: none;
+  padding: 11px 15px;
+  color: #70677b;
+  font-size: 12px;
+}
+
+.dream-switch button.active {
+  background: white;
+  box-shadow: 0 1px 8px #4b455020;
+  color: #292b3b;
+}
+
+.dream-editor-box label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-weight: 600;
+  font-size: 12px;
+  color: #5d5460;
+  margin: 0 0 23px;
+}
+
+.dream-editor-box input,
+.dream-editor-box textarea,
+.dream-curator textarea {
+  width: 100%;
+  border: 1px solid #ded3d5;
+  background: #faf7f4;
+  color: #34303c;
+  padding: 15px;
+  font-family: Manrope, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+  border-radius: 0;
+  resize: vertical;
+}
+
+.dream-editor-box input:focus,
+.dream-editor-box textarea:focus,
+.dream-curator textarea:focus {
+  outline: 1px solid #9a8dab;
+}
+
+.dream-guidance {
+  padding: 15px 19px;
+  background: #f2edf2;
+  margin-bottom: 20px;
+  font-size: 12px;
+}
+
+.dream-guidance span {
+  display: inline-block;
+  margin: 4px 10px 4px 0;
+  color: #8b749c;
+}
+
+.dream-field {
+  margin: 25px 0;
+}
+
+.dream-field > span {
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.dream-field small {
+  display: block;
+  color: #817887;
+  margin-top: 9px;
+}
+
+.dream-style-options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.dream-style-options button {
+  background: #f5f0ef;
+  border: 1px solid #dcd2d5;
+  padding: 10px 14px;
+  color: #686070;
+  text-transform: capitalize;
+  font-size: 12px;
+}
+
+.dream-style-options button.active {
+  background: #4f465d;
+  color: #fff;
+  border-color: #4f465d;
+}
+
+.dream-editor-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #e7e1e1;
+  margin-top: 34px;
+  padding-top: 24px;
+  gap: 12px;
+}
+
+.dream-editor-bottom span {
+  font-size: 11px;
+  color: #82788a;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}

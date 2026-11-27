@@ -1,0 +1,166 @@
+/* Artwork styling used by the sample exhibition and ArtifactVisual component. */
+
+.hero-art>.artifact-visual {
+  width: 85%;
+  height: 510px;
+  background: transparent;
+}
+
+.artifact-visual {
+  height: 290px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 42%,#453627 0%,#25232a 43%,#181a22 80%);
+}
+
+.artifact-visual.violet {
+  background: radial-gradient(ellipse at 50% 42%,#383049 0%,#22212b 47%,#171920 86%);
+}
+
+.artifact-visual.blue {
+  background: radial-gradient(ellipse at 50% 42%,#25394a 0%,#202630 50%,#171920 87%);
+}
+
+.artifact-halo {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  border: 1px solid #d6b57d36;
+  border-radius: 50%;
+  box-shadow: 0 0 100px #d5a97015,inset 0 0 70px #d5a9700a;
+}
+
+.violet .artifact-halo {
+  border-color: #b1a2df4a;
+}
+
+.blue .artifact-halo {
+  border-color: #8dc8e54a;
+}
+
+.artifact-halo:before,.artifact-halo:after {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  border: 1px dashed #dbc28a50;
+  border-radius: 50%;
+  transform: rotate(25deg);
+}
+
+.artifact-halo:after {
+  inset: 32px;
+  transform: rotate(-35deg);
+}
+
+.artifact-aura {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: #c1a579;
+  filter: blur(75px);
+  opacity: .19;
+}
+
+.violet .artifact-aura {
+  background: #baa2fa;
+}
+
+.blue .artifact-aura {
+  background: #7bd8f1;
+}
+
+.artifact-glyph {
+  font-family: Georgia,serif;
+  font-size: 117px;
+  color: #eed2a0;
+  text-shadow: 0 0 7px #ebc88f88,0 0 40px #c8a87a69;
+  z-index: 2;
+  transform: translateY(-15px);
+}
+
+.violet .artifact-glyph {
+  color: #d4c1f6;
+  text-shadow: 0 0 35px #a78bde80;
+}
+
+.blue .artifact-glyph {
+  color: #b5e9f6;
+  text-shadow: 0 0 35px #93d9f180;
+}
+
+.artifact-plinth {
+  position: absolute;
+  bottom: 30px;
+  width: 160px;
+  height: 25px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse,#bca68179,transparent 72%);
+  filter: blur(5px);
+}
+
+.visual-grain {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(#ffffff04 1px,transparent 1px),linear-gradient(90deg,#ffffff04 1px,transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(transparent,#000);
+}
+
+.artifact-visual.large .artifact-halo {
+  width: 300px;
+  height: 300px;
+}
+
+.artifact-visual.large .artifact-glyph {
+  font-size: 215px;
+}
+
+.artifact-visual.large .artifact-plinth {
+  width: 240px;
+}
+
+.artifact-card .artifact-visual {
+  width: 100%;
+}
+
+.detail-art .artifact-visual {
+  height: 540px;
+  border: 1px solid #ffffff19;
+}
+
+@media (max-width:950px) {
+  .hero-art>.artifact-visual {
+    height: 430px;
+  }
+
+  .detail-art .artifact-visual {
+    height: 470px;
+  }
+}
+
+@media (max-width:680px) {
+  .hero-art>.artifact-visual {
+    height: 335px;
+  }
+
+  .artifact-visual.large .artifact-halo {
+    width: 230px;
+    height: 230px;
+  }
+
+  .artifact-visual.large .artifact-glyph {
+    font-size: 160px;
+  }
+
+  .artifact-card .artifact-visual {
+    height: 260px;
+  }
+
+  .detail-art .artifact-visual {
+    height: 400px;
+  }
+}

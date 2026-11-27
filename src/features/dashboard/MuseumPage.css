@@ -1,0 +1,171 @@
+/* Personal Museum / World Cards */
+
+.dream-world-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dream-world-card {
+  min-height: 360px;
+  border: 1px solid #d6c9ca;
+  padding: 30px;
+  color: #34303f;
+  text-align: left;
+  background: linear-gradient(140deg, #e9e0de, #d1c2d8);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dream-world-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 45px #46405023;
+}
+
+.dream-world-card.world-1 {
+  background: linear-gradient(140deg, #e8e9e8, #c2ced4);
+}
+
+.dream-world-card.world-2 {
+  background: linear-gradient(140deg, #f6ebdf, #d6cbca);
+}
+
+.dream-world-card h3 {
+  font-size: 42px;
+  z-index: 1;
+  margin-top: auto;
+}
+
+.dream-world-card p {
+  font-size: 12px;
+  line-height: 1.8;
+  z-index: 1;
+}
+
+.dream-world-card .dream-eyebrow {
+  z-index: 1;
+}
+
+.dream-world-glow {
+  position: absolute;
+  right: 15%;
+  top: 14%;
+  font-family: serif;
+  font-size: 140px;
+  color: #fff8;
+  text-shadow: 0 0 50px #fff;
+  pointer-events: none;
+}
+
+.dream-enter {
+  font-size: 11px;
+  text-transform: uppercase;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 22px;
+  z-index: 1;
+}
+
+.dream-world-card.new {
+  background: transparent;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px dashed #b5a9b7;
+}
+
+.dream-world-card.new h3 {
+  margin-top: 22px;
+  font-size: 32px;
+}
+
+/* Sample Collection Callout */
+
+.dream-soft-callout {
+  margin-top: 55px;
+  padding: 25px;
+  background: #f1eae3;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #797083;
+}
+
+.dream-soft-callout p {
+  flex: 1;
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+.dream-soft-callout button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  background: transparent;
+  color: #5e516c;
+  white-space: nowrap;
+}
+
+/* Archive control is a separate sibling button: no nested-button click conflicts. */
+
+.personal-museum-world-card {
+  position: relative;
+}
+
+.personal-museum-world-open {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.personal-museum-world-open .personal-museum-world-door {
+  width: 100%;
+  flex: none;
+}
+
+.personal-museum-world-open .personal-museum-world-info {
+  width: 100%;
+}
+
+.personal-museum-world-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 24px 17px;
+  margin-top: -4px;
+}
+
+.personal-museum-archive-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #796782;
+  font: 600 11px var(--museum-font-body,Manrope,sans-serif);
+  cursor: pointer;
+}
+
+.personal-museum-archive-button:hover {
+  color: #8c475b;
+  background: #efe2e7;
+}
+
+.personal-museum-world-open:focus-visible,.personal-museum-archive-button:focus-visible {
+  outline: 2px solid #9574a1;
+  outline-offset: 3px;
+}

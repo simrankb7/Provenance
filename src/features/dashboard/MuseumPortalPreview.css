@@ -1,0 +1,88 @@
+/* The real Grand Hall inside its existing selectable door card. */
+
+.portal-world-card.portal-open .portal-architecture:has(.museum-portal-preview) {
+  background: #171121;
+  isolation: isolate;
+}
+
+.portal-world-card.portal-open .portal-architecture:has(.museum-portal-preview)::before,
+.portal-world-card.portal-open .portal-architecture:has(.museum-portal-preview)::after {
+  content: none;
+}
+
+.museum-portal-preview {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 45% 35%, #594067, #191323 85%);
+}
+
+.museum-portal-preview-fallback,
+.museum-portal-preview-3d {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transition: opacity .8s ease;
+}
+
+.museum-portal-preview-fallback {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 35%, #8b698d, #32243d 58%, #16111e);
+}
+
+.museum-portal-preview-fallback span {
+  color: #e6c892;
+  font: 90px Georgia, serif;
+  filter: drop-shadow(0 0 22px #dcb78c);
+}
+
+.museum-portal-preview-fallback.is-ready {
+  opacity: 0;
+}
+
+.museum-portal-preview-3d {
+  opacity: 0;
+}
+
+.museum-portal-preview-3d.is-ready {
+  opacity: 1;
+}
+
+.museum-portal-preview-3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.museum-portal-preview-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #ffffff12 0%, transparent 24%, transparent 65%, #130e1fe9 100%);
+  box-shadow: inset 0 0 28px #e0ba7440;
+}
+
+.museum-portal-preview-label {
+  position: absolute;
+  z-index: 4;
+  left: 13px;
+  bottom: 14px;
+  color: #f5d9a9;
+  font: 700 9px/1.4 sans-serif;
+  letter-spacing: .13em;
+  text-shadow: 0 1px 12px #000;
+}
+
+.portal-world-card.portal-open:hover .museum-portal-preview-shine {
+  box-shadow: inset 0 0 42px #e0ba7470;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .museum-portal-preview-fallback,
+  .museum-portal-preview-3d {
+    transition: none;
+  }
+}

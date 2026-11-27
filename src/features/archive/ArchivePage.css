@@ -1,0 +1,361 @@
+/* Provenance Archive - consistent editorial typography and spacing. */
+
+.archive-page-shell {
+  padding: 120px clamp(20px, 4.5vw, 72px) 90px;
+  background: #ebe5e3;
+  color: #372b42;
+  min-height: 80vh;
+  font-family: var(--museum-font-body, Manrope, sans-serif);
+}
+
+.archive-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100%, 1480px);
+  margin: 0 auto 38px;
+  gap: 36px;
+  padding: clamp(32px,4vw,57px) clamp(28px,5vw,72px);
+  border-radius: 25px;
+  border: 1px solid rgba(228,196,153,.58);
+  background: linear-gradient(115deg,#34273f,#3e2e4e 67%,#302439);
+  color: #f9eee6;
+  box-shadow: 0 20px 60px rgba(50,32,62,.13);
+}
+
+.archive-hero::after {
+  content: '';
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  right: -115px;
+  bottom: -140px;
+  border-radius: 50%;
+  border: 1px solid rgba(226,192,152,.14);
+  pointer-events: none;
+}
+
+.archive-hero-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  max-width: 920px;
+}
+
+.archive-hero .dream-eyebrow {
+  display: block;
+  color: #e6c694;
+  letter-spacing: .2em;
+  font: 700 10px/1.5 var(--museum-font-body,Manrope,sans-serif);
+}
+
+.archive-hero h1 {
+  margin: 17px 0 19px;
+  color: #faf0e7;
+  font: 400 clamp(48px,5vw,75px)/.99 var(--museum-font-display,'Cormorant Garamond',Georgia,serif);
+  letter-spacing: -.035em;
+  max-width: 900px;
+}
+
+.archive-hero h1 em {
+  color: #d9bbdf;
+  font-weight: 400;
+}
+
+.archive-hero p {
+  max-width: 600px;
+  margin: 0;
+  color: #ded0de;
+  font: 400 clamp(14px,1.25vw,17px)/1.7 var(--museum-font-body,Manrope,sans-serif);
+}
+
+.archive-hero-mark {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  align-self: stretch;
+  min-width: 90px;
+  color: #ddc18f;
+}
+
+.archive-hero-mark span {
+  font: 400 48px/1 var(--museum-font-display,'Cormorant Garamond',Georgia,serif);
+}
+
+.archive-world-grid {
+  max-width: 1480px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 24px;
+}
+
+.archive-trash-card, .archive-empty-state {
+  min-width: 0;
+  padding: 30px;
+  min-height: 238px;
+  border: 1px solid #dfd1d6;
+  border-radius: 20px;
+  background: #f7f2ef;
+  color: #362d40;
+  box-shadow: 0 13px 35px rgba(52,38,65,.05);
+}
+
+.archive-trash-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.archive-trash-card .dream-eyebrow {
+  font: 700 10px/1.5 var(--museum-font-body,Manrope,sans-serif);
+  letter-spacing: .17em;
+  color: #856a90;
+}
+
+.archive-trash-card h3 {
+  font: 400 clamp(30px,2.8vw,42px)/1.04 var(--museum-font-display,'Cormorant Garamond',Georgia,serif);
+  margin: 15px 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.archive-trash-card p {
+  margin: 0;
+  color: #7c6d80;
+  font: 400 12px/1.7 var(--museum-font-body,Manrope,sans-serif);
+}
+
+.archive-trash-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.archive-trash-card button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 9px 0;
+  border: 0;
+  background: transparent;
+  color: #675273;
+  cursor: pointer;
+  font: 600 12px/1.5 var(--museum-font-body,Manrope,sans-serif);
+}
+
+.archive-trash-card button.danger {
+  color: #a25b65;
+}
+
+.archive-trash-card button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.archive-trash-card button:focus-visible {
+  outline: 2px solid #9676a3;
+  outline-offset: 4px;
+}
+
+.archive-empty-state {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+  min-height: 270px;
+  background: linear-gradient(145deg,#f8f3f0,#eee5e9);
+}
+
+.archive-empty-icon {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d7c7d2;
+  border-radius: 50%;
+  color: #8e7597;
+  font-size: 25px;
+}
+
+.archive-empty-state strong {
+  font: 400 33px/1.1 var(--museum-font-display,'Cormorant Garamond',Georgia,serif);
+}
+
+.archive-empty-state p {
+  color: #77677b;
+  margin: 0;
+  font: 400 13px/1.7 var(--museum-font-body,Manrope,sans-serif);
+}
+
+@media(max-width:900px) {
+  .archive-world-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:650px) {
+  .archive-page-shell {
+    padding: 105px 16px 65px;
+  }
+
+  .archive-hero {
+    padding: 30px 24px;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .archive-hero h1 {
+    font-size: clamp(44px,11vw,65px);
+  }
+
+  .archive-hero-mark {
+    min-width: 40px;
+  }
+
+  .archive-hero-mark span {
+    font-size: 32px;
+  }
+
+  .archive-world-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .archive-trash-card, .archive-empty-state {
+    padding: 25px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .archive-hero *, .archive-trash-card * {
+    animation: none!important;
+    transition: none!important;
+  }
+}
+
+/* My Museum and Archive share content gutters and the same editorial rhythm. */
+
+.archive-page-shell {
+  padding: 125px clamp(24px,5.6vw,90px) 90px;
+  background: #eee7e3;
+}
+
+.archive-hero, .archive-world-grid {
+  max-width: 1450px;
+}
+
+.archive-hero {
+  min-height: 400px;
+  margin-bottom: 70px;
+  padding: clamp(36px,5vw,78px);
+  border-radius: 18px;
+  border-color: #dfc9b0;
+}
+
+.archive-hero h1 {
+  font: 400 clamp(52px,5.1vw,82px)/.97 var(--museum-font-display,Georgia,serif);
+  letter-spacing: -.035em;
+}
+
+.archive-hero p {
+  max-width: 550px;
+  font: 400 19px/1.5 var(--museum-font-display,Georgia,serif);
+  color: #d7c6d9;
+}
+
+.archive-hero .dream-eyebrow, .archive-trash-card .dream-eyebrow {
+  font: 700 10px/1.6 var(--museum-font-body,Manrope,sans-serif);
+  letter-spacing: .2em;
+}
+
+.archive-trash-card h3 {
+  font-family: var(--museum-font-display,Georgia,serif);
+}
+
+.archive-trash-card {
+  border-radius: 15px;
+}
+
+@media(max-width:700px) {
+  .archive-page-shell {
+    padding: 108px 20px 70px;
+  }
+
+  .archive-hero {
+    padding: 34px 28px;
+    min-height: 300px;
+    margin-bottom: 40px;
+  }
+
+  .archive-hero h1 {
+    font-size: clamp(44px,9vw,66px);
+  }
+
+  .archive-hero p {
+    font-size: 17px;
+  }
+}
+
+.archive-hero-mark {
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  min-width: 165px;
+}
+
+.archive-portal-outline {
+  width: 125px;
+  height: 155px;
+  display: grid;
+  place-items: center;
+  color: #e4c896;
+  border: 2px solid rgba(222,192,143,.67);
+  border-radius: 65px 65px 9px 9px;
+  box-shadow: inset 0 0 45px rgba(222,192,143,.12),0 0 32px rgba(222,192,143,.07);
+}
+
+.archive-hero-mark .archive-collection-count {
+  font-size: 40px;
+  line-height: 1;
+}
+
+.archive-hero-mark small {
+  letter-spacing: .18em;
+  color: #d6bda4;
+  font-size: 8px;
+  text-align: center;
+}
+
+@media(max-width:650px) {
+  .archive-hero-mark {
+    min-width: 60px;
+  }
+
+  .archive-portal-outline {
+    width: 55px;
+    height: 75px;
+    border-radius: 32px 32px 4px 4px;
+  }
+
+  .archive-portal-outline svg {
+    width: 20px;
+  }
+
+  .archive-hero-mark .archive-collection-count {
+    font-size: 26px;
+  }
+
+  .archive-hero-mark small {
+    display: none;
+  }
+}

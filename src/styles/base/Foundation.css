@@ -1,0 +1,56 @@
+/* Shared foundation; design tokens live in Tokens.css. */
+
+html {
+  min-width: 320px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+/* Core typography, shared colors and global application styling. */
+
+/* Global Application Styles */
+
+.dream-app {
+  min-height: 100vh;
+  background: var(--museum-ivory);
+  color: var(--museum-ink);
+  font-family: var(--museum-font-body);
+
+  /* Keep horizontal overflow clipped without creating a scroll container. */
+  overflow-x: clip;
+}
+
+.dream-app * {
+  box-sizing: border-box;
+}
+
+.dream-app h1,
+.dream-app h2,
+.dream-app h3,
+.dream-app h4 {
+  font-family: var(--museum-font-display);
+  font-weight: 400;
+  margin: 0;
+  line-height: 1.02;
+}
+
+.dream-app em {
+  font-weight: 400;
+  color: var(--museum-violet);
+}
+
+.dream-app button {
+  cursor: pointer;
+}
+
+.dream-app button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

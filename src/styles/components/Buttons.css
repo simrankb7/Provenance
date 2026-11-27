@@ -1,0 +1,68 @@
+/* Shared button vocabulary. Page-specific variants inherit these radii. */
+
+.dream-primary,
+.dream-outline,
+.dream-back,
+.dream-text-button,
+.dream-soft-callout button,
+.dream-editor-bottom button,
+.dream-trash-card button {
+  border-radius: var(--radius-button);
+  font-family: var(--museum-font-body);
+}
+
+.dream-primary,
+.dream-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 12px 19px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .025em;
+  text-decoration: none;
+  transition: background-color var(--museum-transition), border-color var(--museum-transition);
+}
+
+.dream-primary {
+  background: var(--museum-deep-violet);
+  border: 1px solid var(--museum-deep-violet);
+  color: var(--museum-on-dark);
+}
+
+.dream-primary:hover:not(:disabled) {
+  background: #4b3b59;
+}
+
+.dream-outline {
+  background: transparent;
+  border: 1px solid #a996ae;
+  color: var(--museum-ink);
+}
+
+.dream-outline:hover:not(:disabled) {
+  background: rgba(144,115,153,.11);
+}
+
+.dream-primary.small {
+  min-height: 40px;
+  padding: 10px 15px;
+  font-size: 11px;
+}
+
+.dream-eyebrow, .dream-overline {
+  font-family: var(--museum-font-body);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: .19em;
+  color: #806c8b;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dream-primary, .dream-outline {
+    transition: none;
+  }
+}

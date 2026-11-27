@@ -1,0 +1,131 @@
+/* Museum footer */
+
+.dream-footer {
+  position: relative;
+  background: radial-gradient(
+      circle at 82% 18%,
+      rgba(123, 91, 145, 0.20),
+      transparent 37%
+    ),
+    #272437;
+  border-top: 1px solid rgba(224, 195, 151, 0.45);
+  color: #f6ecdf;
+  padding: 0 clamp(24px, 6vw, 105px);
+  letter-spacing: normal;
+  font-size: 13px;
+}
+
+.dream-footer-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+/* Top section */
+
+.dream-footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 58px 0 52px;
+}
+
+/* Museum logo */
+
+.dream-footer-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  color: #e7cda8;
+}
+
+.dream-footer-identity strong {
+  display: block;
+  font: 500 clamp(16px, 1.5vw, 21px)/1.2 Georgia, serif;
+  letter-spacing: 0.09em;
+  color: #f8efe5;
+}
+
+.dream-footer-identity span {
+  display: block;
+  margin-top: 13px;
+  font: italic 21px var(--museum-font-display);
+  color: #c9b3d5;
+}
+
+/* Museum description */
+
+.dream-footer-top p {
+  margin: 0;
+  max-width: 470px;
+  font: 19px/1.5 var(--museum-font-display);
+  color: #ddd0df;
+}
+
+.dream-footer-star {
+  color: #e5cda7;
+  flex-shrink: 0;
+}
+
+/* Bottom line */
+
+.dream-footer-bottom {
+  border-top: 1px solid rgba(231, 205, 168, 0.22);
+  padding: 22px 0 28px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font: 600 10px var(--museum-font-body);
+  letter-spacing: 0.15em;
+  color: #bdadc8;
+}
+
+/* Mobile */
+
+@media (max-width: 720px) {
+  .dream-footer-top {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 43px 0 35px;
+  }
+
+  .dream-footer-star {
+    display: none;
+  }
+
+  .dream-footer-bottom {
+    flex-wrap: wrap;
+    line-height: 1.7;
+  }
+}
+
+.dream-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  padding: 0 0 34px;
+}
+
+.dream-footer-nav button {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  border: 0;
+  border-bottom: 1px solid rgba(222,195,157,.3);
+  border-radius: 0;
+  padding: 8px 0;
+  background: none;
+  color: #e1d2e5;
+  font: 600 11px var(--museum-font-body);
+  transition: color var(--museum-transition);
+}
+
+.dream-footer-nav button:hover {
+  color: var(--museum-antique-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dream-footer-nav button {
+    transition: none;
+  }
+}

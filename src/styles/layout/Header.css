@@ -1,0 +1,235 @@
+/* =====================================================
+   MUSEUM HEADER
+
+   One navigation system for all pages.
+   Same geometry and typography everywhere.
+
+   At the top: transparent over museum architecture.
+   On scroll: translucent dark violet.
+===================================================== */
+
+.dream-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  width: 100%;
+  min-height: 94px;
+  padding: 14px
+    clamp(22px, 4.8vw, 88px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 2vw, 30px);
+  color: #fff8ef;
+  border-bottom: 1px solid transparent;
+  background: linear-gradient(
+    to bottom,
+    rgba(29, 20, 43, 0.63),
+    rgba(29, 20, 43, 0.06)
+  );
+  box-shadow: none;
+  transition: background 0.32s ease,
+    border-color 0.32s ease,
+    box-shadow 0.32s ease;
+}
+
+/* Shared scrolled-header styles */
+
+.dream-header.dream-header-scrolled {
+  background: rgba(39, 30, 57, 0.94);
+  border-bottom-color: rgba(232, 205, 167, 0.33);
+  box-shadow: 0 10px 32px rgba(22, 15, 34, 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Museum Branding */
+
+.dream-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #fff8ef;
+  text-align: left;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.075em;
+  transition: opacity 0.22s ease;
+}
+
+.dream-brand:hover {
+  opacity: 0.84;
+}
+
+.dream-brand span {
+  white-space: nowrap;
+}
+
+.dream-brand i {
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 0.11em;
+}
+
+/* Navigation Links */
+
+.dream-header nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(12px, 2.6vw, 40px);
+}
+
+.dream-header nav button {
+  position: relative;
+  padding: 11px 2px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 247, 239, 0.78);
+  font-family: var(--museum-font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: color 0.22s ease;
+}
+
+.dream-header nav button:hover,
+.dream-header nav button.active,
+.dream-header nav button:focus-visible {
+  color: #fff8ed;
+}
+
+/* Active-page underline and hover animation */
+
+.dream-header nav button::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ead1a5 20%,
+    #ead1a5 80%,
+    transparent
+  );
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s ease;
+}
+
+.dream-header nav button.active::after,
+.dream-header nav button:hover::after,
+.dream-header nav button:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Header Action Button */
+
+.dream-header .dream-header-action {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 19px;
+  border: 1px solid rgba(232, 205, 167, 0.79);
+  border-radius: var(--radius-pill);
+  background: rgba(45, 33, 58, 0.30);
+  color: #fff8ed;
+  font-family: var(--museum-font-body);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.22s ease,
+    transform 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.dream-header .dream-header-action:hover {
+  background: rgba(94, 65, 110, 0.58);
+  border-color: #f0d5aa;
+  transform: translateY(-1px);
+}
+
+/* Tablet */
+
+@media (max-width: 950px) {
+  .dream-header {
+    gap: 12px;
+    padding: 16px 22px;
+  }
+
+  .dream-brand {
+    font-size: 11px;
+  }
+
+  .dream-brand i {
+    font-size: 8px;
+  }
+
+  .dream-header nav {
+    gap: 12px;
+  }
+
+  .dream-header nav button {
+    font-size: 10px;
+  }
+
+  .dream-header .dream-header-action {
+    padding: 10px 13px;
+    font-size: 10px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 690px) {
+  .dream-header {
+    min-height: 120px;
+    flex-wrap: wrap;
+    align-content: center;
+    row-gap: 10px;
+  }
+
+  .dream-header nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: clamp(12px, 3vw, 24px);
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .dream-header,
+  .dream-brand,
+  .dream-header nav button,
+  .dream-header nav button::after,
+  .dream-header .dream-header-action {
+    transition: none;
+  }
+}
+
+/* The same geometry and backdrop on landing and internal museum pages. */
+
+.dream-header.dream-header-overlay:not(.dream-header-scrolled),
+.dream-header.dream-header-interior:not(.dream-header-scrolled) {
+  background: linear-gradient(to bottom, rgba(29,20,43,.63), rgba(29,20,43,.12));
+  border-bottom-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}

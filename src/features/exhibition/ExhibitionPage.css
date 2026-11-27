@@ -1,0 +1,86 @@
+/* Sample Exhibition / Artifact Cards */
+
+.dream-artifacts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.dream-artifact {
+  padding: 16px;
+  background: #eee8e2;
+  border: 1px solid #ded5d4;
+}
+
+.dream-artifact .artifact-visual {
+  height: 265px;
+  min-height: 265px;
+}
+
+.dream-artifact .dream-eyebrow {
+  display: block;
+  margin-top: 23px;
+}
+
+.dream-artifact h3 {
+  font-size: 38px;
+  margin: 12px 0;
+}
+
+.dream-artifact p {
+  font-family: Georgia, serif;
+  color: #696373;
+  line-height: 1.6;
+}
+
+.dream-artifact details {
+  border-top: 1px solid #d0c3c4;
+  padding: 15px 0;
+  font-size: 13px;
+}
+
+.dream-artifact summary {
+  cursor: pointer;
+}
+
+/* Immersive-tour invitation shared by the exhibition and personal museum. */
+
+.explore-entry-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin: 0 0 35px;
+  padding: clamp(24px,3vw,44px);
+  border-radius: var(--radius-card,16px);
+  background: #382d48;
+  color: #f7e9dd;
+  border: 1px solid #bda084;
+  box-shadow: 0 14px 35px #241b3024;
+}
+
+.explore-entry-banner>div {
+  flex: 1;
+  min-width: min(100%,290px);
+}
+
+.explore-entry-banner h2 {
+  margin: 12px 0;
+  font: 400 clamp(28px,3vw,43px)/1.1 var(--museum-font-display,Georgia,serif);
+}
+
+.explore-entry-banner p {
+  margin: 0;
+  color: #d7c9da;
+  font: 16px/1.5 Georgia,serif;
+  max-width: 520px;
+}
+
+.explore-entry-banner .dream-primary {
+  white-space: normal;
+}
+
+.explore-entry-banner-personal {
+  margin-top: -10px;
+}

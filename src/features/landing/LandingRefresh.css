@@ -1,0 +1,1181 @@
+/* Provenance public landing */
+
+.dream-brand-logo {
+  width: 34px;
+  height: 40px;
+  object-fit: contain;
+  display: block;
+  flex: none;
+  filter: drop-shadow(0 0 9px #f2d39a45);
+}
+
+.dream-footer-logo {
+  width: 48px;
+  height: 53px;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 0 17px #efd3aa35);
+}
+
+.dream-brand:focus-visible {
+  outline: 2px solid #efd0a4;
+  outline-offset: 7px;
+  border-radius: 4px;
+}
+
+.cinematic-landing .cinematic-hero-content h1 {
+  text-shadow: 0 3px 30px #100b2090;
+}
+
+.landing-chapter-divider {
+  min-height: 79px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  background: #17121e;
+  color: #d3b78e;
+  font: 700 10px/1.4 var(--museum-font-body,Manrope,sans-serif);
+  letter-spacing: .22em;
+  border-block: 1px solid #cda8793d;
+}
+
+.landing-chapter-divider i {
+  height: 1px;
+  width: min(15vw,155px);
+  background: linear-gradient(90deg,transparent,#cdad8245,transparent);
+}
+
+.landing-discovery {
+  padding: clamp(86px,9vw,155px) clamp(22px,6vw,100px) clamp(95px,10vw,160px);
+  background: radial-gradient(ellipse at 48% 30%,#49354c,#261c2e 51%,#17121e 95%);
+  color: #f6eadf;
+}
+
+.landing-discovery-intro {
+  text-align: center;
+  max-width: 1040px;
+  margin: 0 auto 76px;
+}
+
+.landing-discovery-intro h2 {
+  font: 400 clamp(53px,6vw,99px)/.98 var(--museum-font-display,Georgia,serif);
+  letter-spacing: -.045em;
+  margin: 22px 0 25px;
+}
+
+.landing-discovery-intro h2 em {
+  font-weight: 400;
+  color: #dac0df;
+}
+
+.landing-discovery-intro p {
+  font: 400 clamp(17px,1.6vw,23px)/1.55 var(--museum-font-display,Georgia,serif);
+  max-width: 700px;
+  margin: 0 auto;
+  color: #d7c9d8;
+}
+
+.landing-discovery-stage {
+  max-width: 1310px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0,1.04fr) minmax(0,.96fr);
+  min-height: 600px;
+  border: 1px solid #d3b28a66;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 40px 110px #0c091755;
+  background: #201826;
+}
+
+.landing-relic-art {
+  position: relative;
+  overflow: hidden;
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 41%,#826079 0%,#47334f 39%,#201825 82%);
+  transition: background .5s ease;
+}
+
+.landing-relic-1 {
+  background: radial-gradient(ellipse at 52% 40%,#536680,#373951 44%,#1a1a2a 90%);
+}
+
+.landing-relic-2 {
+  background: radial-gradient(ellipse at 52% 40%,#70635f,#493442 44%,#211725 90%);
+}
+
+.landing-relic-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 30%,#ffe2a51c,transparent 35%),repeating-linear-gradient(90deg,transparent 0 68px,#edd2aa07 69px 70px);
+}
+
+.landing-relic-arch {
+  position: relative;
+  width: min(73%,380px);
+  height: 490px;
+  border: 12px ridge #bc986e;
+  border-bottom: 0;
+  border-radius: 49% 49% 0 0 / 32% 32% 0 0;
+  box-shadow: 0 0 0 3px #ead09c55,0 0 0 22px #2016264a,0 0 80px #f3cd9330,inset 0 0 55px #f5dbbb34;
+  background: radial-gradient(ellipse at 50% 38%,#81617c,#261b32 78%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.landing-relic-sky {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#f8dfb688 .8px,transparent 1px);
+  background-size: 49px 61px;
+  opacity: .65;
+}
+
+.landing-relic-ring {
+  position: absolute;
+  width: 68%;
+  aspect-ratio: 1;
+  border: 3px solid #e8c58bb8;
+  border-radius: 50%;
+  box-shadow: 0 0 28px #f0ce8a52,inset 0 0 30px #e5b98233;
+  animation: landing-relic-turn 28s linear infinite;
+}
+
+.landing-relic-ring.inner {
+  width: 52%;
+  border-style: dashed;
+  animation-duration: 36s;
+  animation-direction: reverse;
+}
+
+.landing-relic-symbol {
+  position: relative;
+  z-index: 2;
+  font: 400 clamp(130px,14vw,220px)/1 Georgia,serif;
+  color: #f1d09a;
+  text-shadow: 0 0 42px #ebbf7ca8;
+  filter: drop-shadow(0 10px 14px #170d21a0);
+  transform: translateY(-15px);
+}
+
+.landing-relic-1 .landing-relic-symbol {
+  font-size: clamp(125px,13vw,205px);
+}
+
+.landing-relic-2 .landing-relic-symbol {
+  font-size: clamp(125px,13vw,205px);
+}
+
+.landing-relic-pedestal {
+  position: absolute;
+  z-index: 2;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68%;
+  height: 72px;
+  border-radius: 50% 50% 6px 6px / 23% 23% 6px 6px;
+  background: linear-gradient(#c8a474 1%,#6b4c40 19%,#171019 83%);
+  border-top: 4px solid #f3d7ab;
+  box-shadow: 0 -15px 50px #e1b9822b;
+}
+
+.landing-relic-gallery-tag {
+  position: absolute;
+  bottom: 25px;
+  left: 28px;
+  z-index: 3;
+  font: 700 10px var(--museum-font-body,Manrope,sans-serif);
+  letter-spacing: .19em;
+  color: #e6cda8;
+}
+
+.landing-discovery-copy {
+  padding: clamp(38px,5vw,78px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.landing-eyebrow {
+  font: 700 10px var(--museum-font-body,Manrope,sans-serif);
+  letter-spacing: .19em;
+  color: #d8b885;
+}
+
+.landing-relic-number {
+  display: block;
+  margin-top: 42px;
+  color: #ddba88;
+  font: 700 11px var(--museum-font-body,Manrope,sans-serif);
+  letter-spacing: .17em;
+}
+
+.landing-relic-number span {
+  color: #ac9aa9;
+  font-size: 9px;
+}
+
+.landing-discovery-copy h3 {
+  font: 400 clamp(44px,4.3vw,77px)/.98 var(--museum-font-display,Georgia,serif);
+  letter-spacing: -.035em;
+  margin: 17px 0 25px;
+}
+
+.landing-discovery-copy>p {
+  font: 400 clamp(18px,1.65vw,23px)/1.5 var(--museum-font-display,Georgia,serif);
+  color: #ddceda;
+  margin: 0 0 30px;
+}
+
+.landing-relic-switcher {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 17px;
+  border-top: 1px solid #cbaa8242;
+}
+
+.landing-relic-switcher button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border: 1px solid #bba28b4f;
+  border-radius: 7px;
+  background: #ffffff08;
+  color: #d2c2cf;
+  font: 600 11px var(--museum-font-body,Manrope,sans-serif);
+  transition: .2s ease;
+}
+
+.landing-relic-switcher button.active,.landing-relic-switcher button:hover {
+  background: #e0c399;
+  color: #251b29;
+  border-color: #e0c399;
+}
+
+.landing-text-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #e8c69b;
+  padding: 9px 0;
+  margin-top: 29px;
+  color: #f5d9af;
+  font: 700 13px var(--museum-font-body,Manrope,sans-serif);
+  cursor: pointer;
+}
+
+.landing-text-action:hover {
+  color: #fff1d6;
+}
+
+.landing-preview-disclaimer {
+  margin-top: 17px;
+  font: 10px/1.5 var(--museum-font-body,Manrope,sans-serif);
+  color: #a999ab;
+}
+
+.landing-journey {
+  position: relative;
+  padding: clamp(100px,11vw,170px) clamp(22px,6vw,100px);
+  color: #f8eee5;
+  background: linear-gradient(150deg,#1b1523,#32263c 54%,#1d1726);
+  overflow: hidden;
+}
+
+.landing-journey::before {
+  content: '✧';
+  font: 400 530px/1 Georgia,serif;
+  position: absolute;
+  right: -40px;
+  top: -195px;
+  color: #d4b58d08;
+  pointer-events: none;
+}
+
+.landing-journey-head {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 70px;
+  max-width: 1310px;
+  margin: 0 auto 72px;
+}
+
+.landing-journey-head h2 {
+  font: 400 clamp(53px,5.4vw,87px)/1 var(--museum-font-display,Georgia,serif);
+  letter-spacing: -.04em;
+  margin: 20px 0 0;
+}
+
+.landing-journey-head h2 em {
+  font-weight: 400;
+  color: #d3b8dc;
+}
+
+.landing-journey-head p {
+  max-width: 370px;
+  color: #d5c6d3;
+  font: 400 21px/1.5 var(--museum-font-display,Georgia,serif);
+}
+
+.landing-journey-steps {
+  max-width: 1310px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 0;
+  border-block: 1px solid #c4a48262;
+}
+
+.landing-journey-steps article {
+  padding: 42px clamp(20px,3vw,44px) 35px;
+  border-right: 1px solid #c4a4824b;
+}
+
+.landing-journey-steps article:first-child {
+  padding-left: 0;
+}
+
+.landing-journey-steps article:last-child {
+  border: 0;
+}
+
+.landing-step-mark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #dfc393;
+  margin-bottom: 70px;
+}
+
+.landing-step-mark span {
+  font: 400 46px/1 var(--museum-font-display,Georgia,serif);
+  color: #a58f9e;
+}
+
+.landing-journey-steps h3 {
+  font: 400 clamp(30px,2.8vw,44px)/1.1 var(--museum-font-display,Georgia,serif);
+  margin: 0 0 19px;
+}
+
+.landing-journey-steps p {
+  color: #c6b5c6;
+  font-size: 13px;
+  line-height: 1.85;
+  max-width: 330px;
+}
+
+.landing-last-door {
+  min-height: 760px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 62%,#5d4769 0%,#2a2035 48%,#15111d 88%);
+  padding: 125px 25px 135px;
+  color: #f9eee6;
+}
+
+.landing-last-door::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg,#16101edd,transparent 40%),radial-gradient(ellipse at 50% 60%,transparent 10%,#170f1bb0 80%);
+  pointer-events: none;
+}
+
+.landing-last-door-architecture {
+  position: absolute;
+  z-index: -1;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 105%;
+  width: min(780px,90vw);
+  border: 2px solid #e6c08a59;
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 39% 39% 0 0;
+  box-shadow: 0 0 0 16px #cda66a12,0 0 0 38px #cda66a0c,inset 0 0 135px #ddbc9b2c;
+  opacity: .95;
+}
+
+.landing-last-door-opening {
+  position: absolute;
+  inset: 11% 11% 0;
+  border: 1px solid #e6c08a44;
+  border-bottom: 0;
+  border-radius: inherit;
+  display: grid;
+  place-items: center;
+}
+
+.landing-last-door-opening span {
+  position: absolute;
+  top: 11%;
+  font: 90px Georgia,serif;
+  color: #d4b58d66;
+  text-shadow: 0 0 55px #f5d9a9;
+}
+
+.landing-last-door-content {
+  position: relative;
+  max-width: 980px;
+  z-index: 2;
+}
+
+.landing-last-door-content h2 {
+  font: 400 clamp(53px,6.3vw,105px)/.99 var(--museum-font-display,Georgia,serif);
+  letter-spacing: -.045em;
+  margin: 24px 0 15px;
+  text-shadow: 0 15px 45px #100b1d;
+}
+
+.landing-last-door-content h2 em {
+  font-weight: 400;
+  color: #e0c3e5;
+}
+
+.landing-last-door-content p {
+  font: 400 24px var(--museum-font-display,Georgia,serif);
+  color: #ebdcde;
+  margin: 18px 0 35px;
+}
+
+.landing-last-door-content .reimagined-main-cta {
+  min-width: 240px;
+  box-shadow: 0 14px 45px #100b18b0;
+}
+
+.landing-last-door-note {
+  display: block;
+  margin-top: 22px;
+  color: #cab6c5;
+  font: 11px var(--museum-font-body,Manrope,sans-serif);
+  letter-spacing: .06em;
+}
+
+.cinematic-landing .dream-footer {
+  border-top: 0;
+}
+
+@keyframes landing-relic-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media(max-width:1000px) {
+  .landing-discovery-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-relic-art {
+    min-height: 490px;
+  }
+
+  .landing-relic-arch {
+    height: 430px;
+  }
+
+  .landing-discovery-copy {
+    padding: 42px;
+  }
+
+  .landing-journey-head {
+    display: block;
+  }
+
+  .landing-journey-head p {
+    margin-top: 24px;
+  }
+
+  .landing-journey-steps article {
+    padding: 32px 24px;
+  }
+
+  .landing-step-mark {
+    margin-bottom: 36px;
+  }
+}
+
+@media(max-width:720px) {
+  .dream-brand-logo {
+    width: 30px;
+    height: 34px;
+  }
+
+  .dream-footer-logo {
+    width: 42px;
+    height: 48px;
+  }
+
+  .landing-chapter-divider {
+    min-height: 65px;
+    gap: 9px;
+    font-size: 8px;
+    letter-spacing: .12em;
+  }
+
+  .landing-discovery {
+    padding: 75px 20px 90px;
+  }
+
+  .landing-discovery-intro {
+    margin-bottom: 44px;
+  }
+
+  .landing-discovery-intro h2 {
+    font-size: clamp(44px,9.6vw,68px);
+  }
+
+  .landing-relic-art {
+    min-height: 390px;
+  }
+
+  .landing-relic-arch {
+    height: 360px;
+    width: 70%;
+  }
+
+  .landing-relic-symbol {
+    font-size: 130px;
+  }
+
+  .landing-relic-gallery-tag {
+    left: 15px;
+    bottom: 15px;
+    font-size: 8px;
+  }
+
+  .landing-discovery-copy {
+    padding: 34px 25px 40px;
+  }
+
+  .landing-relic-number {
+    margin-top: 30px;
+  }
+
+  .landing-discovery-copy h3 {
+    font-size: 49px;
+  }
+
+  .landing-relic-switcher button {
+    padding: 10px;
+    font-size: 10px;
+  }
+
+  .landing-journey {
+    padding: 90px 24px;
+  }
+
+  .landing-journey-head {
+    margin-bottom: 35px;
+  }
+
+  .landing-journey-head h2 {
+    font-size: 60px;
+  }
+
+  .landing-journey-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-journey-steps article {
+    border: 0;
+    border-bottom: 1px solid #c4a48245;
+    padding: 30px 0 36px;
+  }
+
+  .landing-journey-steps article:last-child {
+    border: 0;
+  }
+
+  .landing-step-mark {
+    margin-bottom: 22px;
+  }
+
+  .landing-last-door {
+    min-height: 650px;
+    padding: 125px 20px;
+  }
+
+  .landing-last-door-content h2 {
+    font-size: clamp(50px,10vw,76px);
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .landing-relic-ring {
+    animation: none;
+  }
+
+  .landing-relic-switcher button {
+    transition: none;
+  }
+}
+
+/* Fixed compositions + actual interactive museum objects. */
+
+@media (min-width: 1001px) {
+  .cinematic-landing .cinematic-hero-content {
+    padding-top: clamp(205px,23vh,285px);
+    padding-left: clamp(60px,9.6vw,185px);
+    padding-right: clamp(24px,6vw,110px);
+    padding-bottom: 190px;
+  }
+
+  .cinematic-landing .cinematic-hero-content h1 {
+    max-width: 730px;
+    font-size: clamp(69px,6.1vw,108px);
+    line-height: .97;
+    letter-spacing: -.055em;
+    text-wrap: initial;
+  }
+
+  .cinematic-landing .cinematic-hero-content p {
+    max-width: 550px;
+  }
+
+  .cinematic-landing .cinematic-hero-shade {
+    background: linear-gradient(90deg,#141020f5 0%,#171222eb 24%,#22162c9e 49%,#170f2644 74%,#170f2633 100%),linear-gradient(0deg,#191221de 0%,transparent 35%,#130d1b55 100%);
+  }
+}
+
+.cinematic-landing .cinematic-hero-content h1 > span,
+.cinematic-landing .cinematic-hero-content h1 > em {
+  display: block;
+  white-space: nowrap;
+}
+
+.cinematic-landing .cinematic-hero-content h1 > em {
+  padding-top: .045em;
+}
+
+.cinematic-landing .cinematic-shot-panel {
+  width: clamp(285px,20vw,340px);
+  min-width: 0;
+  max-width: none;
+  height: 174px;
+  padding: 20px 23px;
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr) auto;
+  gap: 8px;
+}
+
+.cinematic-shot-descriptor {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 5px;
+}
+
+.cinematic-landing .cinematic-shot-panel strong {
+  font-size: 23px;
+  line-height: 1.12;
+  min-height: 2.24em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cinematic-landing .cinematic-shot-panel small {
+  min-height: 1.5em;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cinematic-landing .cinematic-shot-actions {
+  margin-top: 0;
+}
+
+.landing-discovery-stage {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  min-height: 650px;
+}
+
+.landing-relic-art {
+  min-height: 650px;
+}
+
+.landing-relic-arch {
+  width: min(78%,460px);
+  height: min(83%,535px);
+  border-width: 9px;
+}
+
+.landing-object-viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: grab;
+  touch-action: none;
+}
+
+.landing-object-viewport:active {
+  cursor: grabbing;
+}
+
+.landing-object-viewport canvas {
+  width: 100%!important;
+  height: 100%!important;
+  display: block;
+}
+
+.landing-object-controls {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  pointer-events: none;
+  color: #f0dfc6;
+  font: 700 9px/1.4 var(--museum-font-body,Manrope,sans-serif);
+  letter-spacing: .10em;
+  text-shadow: 0 2px 8px #150c1b;
+}
+
+.landing-object-orbit {
+  font-size: 22px;
+  line-height: 1;
+  color: #e5bf84;
+}
+
+.landing-object-no-webgl {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 25px;
+  color: #e6d3b9;
+  text-align: center;
+  font-size: 14px;
+}
+
+.landing-discovery-copy {
+  min-height: 650px;
+  justify-content: center;
+  display: grid;
+  align-content: center;
+  grid-template-rows: auto auto 208px 144px auto auto auto;
+  gap: 0;
+  padding: clamp(38px,4vw,68px);
+}
+
+.landing-relic-number {
+  margin-top: 27px;
+}
+
+.landing-discovery-copy h3 {
+  height: 208px;
+  display: flex;
+  align-items: center;
+  font-size: clamp(44px,4.2vw,69px);
+  line-height: 1.01;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.landing-discovery-copy>p {
+  min-height: 144px;
+  max-height: 144px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-size: clamp(17px,1.4vw,21px);
+  line-height: 1.52;
+}
+
+.landing-relic-switcher {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+.landing-relic-switcher button {
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+  white-space: nowrap;
+  padding: 10px 7px;
+  font-size: 10px;
+}
+
+.landing-text-action {
+  width: max-content;
+  margin-top: 22px;
+}
+
+.landing-preview-disclaimer {
+  align-self: start;
+  margin-top: 12px;
+}
+
+@media(max-width:1000px) {
+  .landing-discovery-stage {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .landing-relic-art {
+    min-height: 500px;
+  }
+
+  .landing-relic-arch {
+    height: 420px;
+  }
+
+  .landing-discovery-copy {
+    min-height: 0;
+    padding: 42px;
+    grid-template-rows: auto auto minmax(0,auto) minmax(0,auto) auto auto auto;
+  }
+
+  .landing-discovery-copy h3 {
+    height: auto;
+    min-height: 100px;
+    padding: 18px 0;
+  }
+
+  .landing-discovery-copy>p {
+    height: auto;
+    min-height: 100px;
+    max-height: none;
+    padding-bottom: 16px;
+  }
+
+  .cinematic-landing .cinematic-hero-content h1 > span,.cinematic-landing .cinematic-hero-content h1 > em {
+    white-space: normal;
+  }
+}
+
+@media(max-width:720px) {
+  .landing-relic-art {
+    min-height: 420px;
+  }
+
+  .landing-relic-arch {
+    height: 365px;
+    max-width: 78%;
+  }
+
+  .landing-discovery-copy {
+    padding: 30px 25px 40px;
+  }
+
+  .landing-discovery-copy h3 {
+    font-size: clamp(39px,10vw,52px);
+  }
+
+  .landing-discovery-copy>p {
+    font-size: 18px;
+  }
+
+  .landing-object-controls {
+    bottom: 18px;
+    font-size: 8px;
+  }
+
+  .cinematic-landing .cinematic-shot-panel {
+    height: 150px;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    padding: 14px 18px;
+  }
+
+  .cinematic-landing .cinematic-shot-panel strong {
+    font-size: 22px;
+  }
+}
+
+.cinematic-landing .landing-journey {
+  overflow: hidden;
+  padding: clamp(80px, 9vw, 134px) clamp(22px, 6vw, 100px);
+}
+
+.cinematic-landing .landing-journey-head {
+  width: 100%;
+  max-width: 1310px;
+  margin: 0 auto clamp(42px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(270px, .75fr);
+  gap: clamp(28px, 5vw, 88px);
+  align-items: center;
+}
+
+.cinematic-landing .landing-journey-head > div,
+.cinematic-landing .landing-journey-head > p {
+  min-width: 0;
+}
+
+.cinematic-landing .landing-journey-head p {
+  max-width: 390px;
+  margin: 0;
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.55;
+}
+
+.cinematic-landing .landing-journey-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  width: 100%;
+  max-width: 1310px;
+  margin: 0 auto;
+  border: 0;
+  align-items: stretch;
+}
+
+.cinematic-landing .landing-journey-steps article,
+.cinematic-landing .landing-journey-steps article:first-child,
+.cinematic-landing .landing-journey-steps article:last-child,
+.cinematic-landing .landing-journey-steps article:nth-child(2),
+.cinematic-landing .landing-journey-steps article:nth-child(3) {
+  box-sizing: border-box;
+  position: relative;
+  min-width: 0;
+  min-height: 330px;
+  margin: 0;
+  padding: clamp(26px, 2.6vw, 38px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(218, 190, 151, .26);
+  border-radius: 20px;
+  background: linear-gradient(150deg, rgba(75, 56, 88, .35), rgba(35, 27, 45, .55));
+  box-shadow: 0 12px 35px rgba(13, 9, 21, .12);
+  transform: none;
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.cinematic-landing .landing-journey-steps article:hover {
+  transform: none;
+  border-color: rgba(230, 200, 155, .55);
+  background: linear-gradient(150deg, rgba(82, 61, 96, .48), rgba(40, 30, 52, .7));
+  box-shadow: 0 15px 38px rgba(13, 9, 21, .25);
+}
+
+.cinematic-landing .landing-step-mark {
+  width: 100%;
+  margin-bottom: auto;
+  padding-bottom: 50px;
+  align-items: start;
+}
+
+.cinematic-landing .landing-journey-steps h3 {
+  max-width: 100%;
+  margin: 0 0 15px;
+  font-size: clamp(28px, 2.55vw, 41px);
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+.cinematic-landing .landing-journey-steps p {
+  max-width: 100%;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* Reveal the content within each card, not the card's geometry.
+   This avoids the staggered position/hover conflicts. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .provenance-scroll-ready .landing-journey-steps[data-provenance-reveal] article > * {
+    opacity: 0;
+    translate: 0 16px;
+    transition: opacity .65s ease, translate .65s ease;
+  }
+
+  .provenance-scroll-ready .landing-journey-steps[data-provenance-reveal].is-visible article > * {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .provenance-scroll-ready .landing-journey-steps.is-visible article:nth-child(2) > * {
+    transition-delay: .13s;
+  }
+
+  .provenance-scroll-ready .landing-journey-steps.is-visible article:nth-child(3) > * {
+    transition-delay: .26s;
+  }
+}
+
+@media (max-width: 1000px) {
+  .cinematic-landing .landing-journey-head {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+
+  .cinematic-landing .landing-journey-head p {
+    max-width: 680px;
+  }
+
+  .cinematic-landing .landing-journey-steps {
+    gap: 14px;
+  }
+
+  .cinematic-landing .landing-journey-steps article,
+  .cinematic-landing .landing-journey-steps article:first-child,
+  .cinematic-landing .landing-journey-steps article:last-child,
+  .cinematic-landing .landing-journey-steps article:nth-child(2),
+  .cinematic-landing .landing-journey-steps article:nth-child(3) {
+    padding: 24px;
+    min-height: 315px;
+  }
+}
+
+@media (max-width: 760px) {
+  .cinematic-landing .landing-journey-steps {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .cinematic-landing .landing-journey-steps article,
+  .cinematic-landing .landing-journey-steps article:first-child,
+  .cinematic-landing .landing-journey-steps article:last-child,
+  .cinematic-landing .landing-journey-steps article:nth-child(2),
+  .cinematic-landing .landing-journey-steps article:nth-child(3) {
+    min-height: 240px;
+    padding: 27px;
+  }
+
+  .cinematic-landing .landing-step-mark {
+    padding-bottom: 30px;
+  }
+
+  .cinematic-landing .landing-journey-head h2 {
+    font-size: clamp(42px, 9vw, 62px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-landing .landing-journey-steps article > * {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+/* ============================================================
+   JOURNEY CARDS — SLOW REVOLVING GOLD/LAVENDER BORDER HIGHLIGHT
+   Animation changes only the angle of the gradient, never the card
+   geometry. All three cards remain aligned and non-overlapping.
+   ============================================================ */
+
+@property --provenance-border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.cinematic-landing .landing-journey-steps article {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.cinematic-landing .landing-journey-steps article::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: auto;
+  height: auto;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  box-sizing: border-box;
+  background: conic-gradient(
+    from var(--provenance-border-angle),
+    transparent 0deg,
+    rgba(218, 187, 155, .08) 205deg,
+    transparent 250deg,
+    rgba(234, 199, 155, .65) 287deg,
+    rgba(249, 224, 184, .94) 306deg,
+    rgba(210, 174, 225, .65) 330deg,
+    transparent 360deg
+  ) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box,
+                linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) padding-box,
+        linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: .75;
+  pointer-events: none;
+  animation: provenance-border-orbit 20s linear infinite;
+  transition: opacity .4s ease;
+}
+
+.cinematic-landing .landing-journey-steps article:nth-child(2)::before {
+  animation-delay: -3s;
+}
+
+.cinematic-landing .landing-journey-steps article:nth-child(3)::before {
+  animation-delay: -6s;
+}
+
+.cinematic-landing .landing-journey-steps article:hover::before {
+  opacity: 1;
+}
+
+/* The bloom is inside the card and does not cover its text. */
+
+.cinematic-landing .landing-journey-steps article::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 25% 13%, rgba(235, 194, 150, .055), transparent 48%);
+  pointer-events: none;
+}
+
+.cinematic-landing .landing-journey-steps article > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes provenance-border-orbit {
+  from {
+    --provenance-border-angle: 0deg;
+  }
+
+  to {
+    --provenance-border-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-landing .landing-journey-steps article::before {
+    animation: none;
+    opacity: .5;
+  }
+}

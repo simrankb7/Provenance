@@ -1,0 +1,258 @@
+/* Shared Museum Page Layout Low-glare visual continuity */
+
+.dream-app {
+  background: var(--museum-ivory);
+  color: #302a38;
+}
+
+/* Internal page container */
+
+.dream-app .dream-page {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 148px clamp(24px, 5vw, 86px) 110px;
+  background: var(--museum-ivory);
+
+  /* Avoid a bright fade between pages. */
+  animation: none;
+  transform: none;
+}
+
+/* Architectural background */
+
+.dream-app .dream-page::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 470px;
+  z-index: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+      to bottom,
+      rgba(34, 27, 48, 0.56) 0%,
+      rgba(47, 35, 59, 0.44) 37%,
+      rgba(88, 72, 89, 0.48) 63%,
+      #e8e0dc 100%
+    ),
+    url('/images/background_1.png');
+  background-size: cover;
+  background-position: center 43%;
+  background-repeat: no-repeat;
+}
+
+.dream-app .dream-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Back navigation */
+
+.dream-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  padding: 9px 0;
+  border: 0;
+  background: transparent;
+  color: #f3e6d8;
+  font: 600 11px
+    var(--museum-font-body, Manrope, sans-serif);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 7px rgba(22, 15, 34, 0.72);
+}
+
+.dream-back:hover {
+  color: #e2c49e;
+}
+
+/* Dark gallery introduction */
+
+.dream-page-head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1100px;
+  min-height: 230px;
+  margin: 0 0 65px;
+  padding: clamp(30px, 4vw, 50px)
+    clamp(28px, 5vw, 64px);
+  overflow: hidden;
+  color: #f4e9df;
+  background: rgba(43, 34, 57, 0.94);
+  border: 1px solid rgba(210, 178, 143, 0.58);
+  box-shadow: 0 14px 40px rgba(35, 27, 44, 0.13);
+  border-radius: var(--radius-card);
+  backdrop-filter: none;
+}
+
+/* Muted decorative detail */
+
+.dream-page-head::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(83, 61, 97, 0.14),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.dream-page-head::after {
+  content: '✧';
+  position: absolute;
+  top: 18px;
+  right: 26px;
+  font: 35px
+    var(--museum-font-display, Georgia, serif);
+  color: #cbb493;
+  pointer-events: none;
+}
+
+.dream-page-head .dream-eyebrow {
+  font: 700 10px
+    var(--museum-font-body, Manrope, sans-serif);
+  letter-spacing: 0.20em;
+  color: #e2c69e;
+}
+
+.dream-page-head h1 {
+  max-width: 940px;
+  margin: 15px 0 18px;
+  font: 400 clamp(50px, 5.8vw, 84px)/1
+    var(--museum-font-display, Georgia, serif);
+  color: #f5e9df;
+}
+
+.dream-page-head h1 em {
+  color: #d5b7dd;
+}
+
+.dream-page-head p {
+  max-width: 780px;
+  margin: 0;
+  font: clamp(16px, 1.5vw, 20px)/1.6
+    Georgia, serif;
+  color: #dfd0de;
+}
+
+/* Content headings */
+
+.dream-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.dream-section-head h2 {
+  font: 400 clamp(35px, 4vw, 46px)
+    var(--museum-font-display, Georgia, serif);
+  color: #342d41;
+}
+
+/* Content width */
+
+.dream-page > .dream-artifacts,
+.dream-page > .dream-world-grid,
+.dream-page > .dream-rooms,
+.dream-page > .dream-editor-box,
+.dream-page > .dream-curator,
+.dream-page > .dream-soft-callout,
+.dream-page > .dream-section-head {
+  max-width: 1380px;
+}
+
+/* Responsive layouts */
+
+@media (max-width: 900px) {
+  .dream-app .dream-page {
+    padding: 145px 30px 90px;
+  }
+
+  .dream-app .dream-page::before {
+    height: 430px;
+  }
+
+  .dream-page-head {
+    margin-bottom: 46px;
+  }
+}
+
+@media (max-width: 690px) {
+  .dream-app .dream-page {
+    padding: 164px 18px 75px;
+  }
+
+  .dream-app .dream-page::before {
+    height: 390px;
+  }
+
+  .dream-page-head {
+    min-height: 200px;
+    padding: 30px 24px;
+    margin-bottom: 38px;
+  }
+
+  .dream-page-head h1 {
+    font-size: clamp(44px, 10vw, 64px);
+  }
+
+  .dream-page-head p {
+    font-size: 16px;
+  }
+}
+
+/* Protect the sticky landing-page animation. */
+
+.dream-app > main:not(.dream-page) {
+  animation: none;
+  transform: none;
+}
+
+/* Consistent interior gallery surfaces and controls. */
+
+.dream-back {
+  border-radius: var(--radius-button);
+}
+
+.dream-world-banner, .dream-editor-box, .dream-room, .dream-trash-card,
+.dream-empty, .dream-soft-callout, .dream-artifact, .dream-case,
+.dream-world-card, .dream-curator {
+  border-radius: var(--radius-card);
+}
+
+.dream-case-glass, .dream-guidance, .dream-switch, .dream-reply {
+  border-radius: var(--radius-input);
+}
+
+.dream-editor-box input, .dream-editor-box textarea, .dream-curator textarea {
+  border-radius: var(--radius-input);
+  background: #f0e9e5;
+}
+
+.dream-style-options button, .dream-switch button,
+.dream-case button, .dream-trash-card button, .dream-soft-callout button {
+  border-radius: var(--radius-button);
+}
+
+.dream-world-card {
+  transition: border-color var(--museum-transition), box-shadow var(--museum-transition);
+}
+
+.dream-world-card:hover {
+  transform: none;
+  border-color: #9e80a5;
+}

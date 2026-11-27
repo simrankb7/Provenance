@@ -1,0 +1,305 @@
+/* World Detail Banner */
+
+.dream-world-banner {
+  background: radial-gradient(
+    circle at 86% 45%,
+    #eee5fd,
+    #d6cad9 40%,
+    #ebe1db 85%
+  );
+  padding: 60px clamp(25px, 5vw, 75px);
+  margin: 0 0 55px;
+}
+
+.dream-world-banner h1 {
+  font-size: clamp(50px, 6vw, 83px);
+  margin: 20px 0;
+}
+
+.dream-world-banner p {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  color: #6a6074;
+  max-width: 750px;
+}
+
+.dream-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+/* Museum Rooms And Display Cases */
+
+.dream-rooms {
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+}
+
+.dream-room {
+  padding: 30px;
+  background: #f0ebe6;
+  border: 1px solid #e1d8d3;
+}
+
+.dream-room-title h3 {
+  font-size: 44px;
+  margin: 10px 0;
+}
+
+.dream-room-title p {
+  color: #706a72;
+  font-size: 13px;
+}
+
+.dream-cases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.dream-case {
+  min-height: 245px;
+  background: #faf8f5;
+  padding: 18px;
+  border: 1px solid #dbd4d1;
+}
+
+.dream-case-glass {
+  height: 115px;
+  border: 1px solid #e2d9db;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(
+    circle,
+    #ede1f2,
+    #faf7f3
+  );
+  font-size: 65px;
+  color: #a69ac1;
+}
+
+.dream-case h4 {
+  font-size: 29px;
+  margin: 12px 0;
+}
+
+.dream-case p {
+  font-size: 12px;
+  color: #766c75;
+}
+
+.dream-case button {
+  background: none;
+  border: 0;
+  color: #7f6b8f;
+  padding: 4px 0;
+  font-size: 11px;
+}
+
+.dream-case.empty {
+  border: 1px dashed #b4aab2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-direction: column;
+  color: #8a7d91;
+}
+
+/* Artwork-first collection cards: actual media takes priority over editing controls. */
+
+.dream-cases {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  align-items: stretch;
+}
+
+.dream-case:not(.empty) {
+  padding: 0;
+  border-radius: 19px;
+  overflow: hidden;
+  background: #fbf8f5;
+  display: flex;
+  flex-direction: column;
+}
+
+.dream-case-content {
+  padding: 18px 20px 21px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.dream-case-content h4 {
+  margin: 3px 0 0;
+  font-size: clamp(24px, 2.15vw, 31px);
+  line-height: 1.08;
+}
+
+.dream-case-content > small {
+  font-size: 10px;
+  color: #806c7e;
+}
+
+.dream-case-content > .dream-case-description {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #6c6170;
+  margin: 0;
+}
+
+.dream-case-artwork {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 215px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 30%, #544160 0%, #2a2235 70%, #1c1726 100%);
+}
+
+.dream-case-artwork-image {
+  display: grid;
+  place-items: center;
+}
+
+.dream-case-artwork-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.dream-case-artwork-label {
+  position: absolute;
+  left: 15px;
+  bottom: 14px;
+  padding: 7px 10px;
+  color: #f9ecd5;
+  background: rgba(34,25,41,.77);
+  border: 1px solid rgba(235,204,159,.35);
+  border-radius: 100px;
+  letter-spacing: .1em;
+  font-size: 9px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.dream-case-artwork-3d canvas {
+  display: block;
+  touch-action: pan-y;
+}
+
+.dream-case-artwork-empty, .dream-case-artwork-message {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 28px;
+  color: #f1ddc1;
+}
+
+.dream-case-artwork-empty strong {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  font-size: 25px;
+}
+
+.dream-case-artwork-empty span {
+  color: #dfcddd;
+  max-width: 275px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.dream-case-art-actions {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 15px;
+  align-items: center;
+  margin: 3px 0 5px;
+}
+
+.dream-case .dream-case-art-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  font-size: 12px;
+  border: 1px solid #bdaabf;
+  border-radius: 8px;
+  color: #503d59;
+}
+
+.dream-case .dream-case-art-actions button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.dream-case-art-unavailable {
+  font-size: 11px;
+  color: #7e697b;
+}
+
+.dream-case-settings {
+  width: 100%;
+  margin: 9px 0 5px;
+  border: 1px solid #e5d9df;
+  border-radius: 11px;
+}
+
+.dream-case-settings summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  font-size: 12px;
+  color: #69546d;
+  list-style: none;
+}
+
+.dream-case-settings summary::-webkit-details-marker {
+  display: none;
+}
+
+.dream-case-settings[open] summary {
+  border-bottom: 1px solid #e5d9df;
+}
+
+.dream-case-settings-body {
+  padding: 5px 12px 14px;
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+
+.dream-case-settings-body label {
+  display: grid !important;
+  gap: 5px;
+  width: 100%;
+}
+
+.dream-case-settings-body select {
+  width: 100%;
+  min-width: 0;
+  padding: 7px;
+}
+
+.dream-case-settings-body input[type=range] {
+  width: 100%;
+  max-width: 100%;
+  accent-color: #a48aa9;
+}
+
+.dream-case.empty {
+  min-height: 340px;
+}

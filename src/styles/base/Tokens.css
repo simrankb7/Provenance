@@ -1,0 +1,23 @@
+/* Museum design system: one palette and one scale for every page. */
+
+:root {
+  --museum-ivory: #e8e0dc;
+  --museum-paper: #eee7e2;
+  --museum-ink: #332d40;
+  --museum-deep-violet: #30283f;
+  --museum-night: #282235;
+  --museum-violet: #987aa4;
+  --museum-antique-gold: #dec39d;
+  --museum-gold-hover: #ebd1aa;
+  --museum-muted: #716276;
+  --museum-border: #cdbdcb;
+  --museum-on-dark: #f6ece3;
+  --museum-font-display: 'Cormorant Garamond', Georgia, serif;
+  --museum-font-body: Manrope, Arial, sans-serif;
+  --radius-button: 12px;
+  --radius-pill: 999px;
+  --radius-card: 16px;
+  --radius-input: 10px;
+  --museum-content-width: 1380px;
+  --museum-transition: 220ms ease;
+}

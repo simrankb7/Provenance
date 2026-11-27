@@ -1,0 +1,72 @@
+/* Responsive rules for internal museum pages. */
+
+@media (max-width: 850px) {
+  .dream-world-grid,
+  .dream-artifacts,
+  .dream-cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .dream-world-grid,
+  .dream-artifacts,
+  .dream-cases {
+    grid-template-columns: 1fr;
+  }
+
+  .dream-world-card {
+    min-height: 290px;
+  }
+
+  .dream-editor-box {
+    padding: 23px;
+  }
+
+  .dream-editor-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dream-editor-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dream-curator {
+    padding: 25px;
+  }
+
+  .dream-curator-form {
+    flex-direction: column;
+  }
+
+  .dream-section-head h2 {
+    font-size: 35px;
+  }
+
+  .dream-room {
+    padding: 18px;
+  }
+
+  .dream-soft-callout {
+    flex-wrap: wrap;
+  }
+
+  .dream-invitation {
+    padding: 85px 22px;
+    gap: 20px;
+  }
+
+  .dream-invitation p {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dream-app * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

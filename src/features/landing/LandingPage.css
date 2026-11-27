@@ -1,0 +1,581 @@
+/* Landing Page Design */
+
+.museum-landing {
+  background: #30283f;
+  color: #f3e8df;
+}
+
+.museum-landing button {
+  font-family: var(--museum-font-body, Manrope, sans-serif);
+}
+
+.museum-landing-container {
+  width: min(90%, 1380px);
+  margin-inline: auto;
+}
+
+/* Main Entrance */
+
+.museum-landing-hero {
+  position: relative;
+  min-height: 740px;
+  padding: 145px
+    clamp(25px, 5vw, 85px)
+    95px;
+  background: radial-gradient(
+      ellipse at 75% 35%,
+      #493b59 0%,
+      #342b45 48%,
+      #2e263d 100%
+    );
+  overflow: hidden;
+}
+
+/* Very subtle architectural decoration */
+
+.museum-landing-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(176, 141, 185, 0.04),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.museum-landing-hero-grid {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1600px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(290px, 0.85fr)
+    minmax(0, 1.55fr);
+  align-items: center;
+  gap: clamp(30px, 4.5vw, 80px);
+}
+
+/* Hero Introduction */
+
+.museum-landing-intro {
+  min-width: 0;
+  max-width: 560px;
+}
+
+.museum-landing-kicker {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 28px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  line-height: 1.6;
+  color: #e4cda9;
+}
+
+.museum-landing-rule {
+  width: 28px;
+  height: 1px;
+  flex-shrink: 0;
+  background: #d5b88e;
+}
+
+.museum-landing-intro h1 {
+  margin: 0;
+  font-family: var(--museum-font-display, Georgia, serif);
+  font-size: clamp(52px, 5vw, 86px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: #f9eee4;
+}
+
+.museum-landing-intro h1 em {
+  display: inline-block;
+  margin-top: 8px;
+  font-weight: 400;
+  color: #d8bbde;
+}
+
+.museum-landing-intro-description {
+  max-width: 440px;
+  margin: 28px 0 0;
+  color: #dcd0de;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* Hero Buttons */
+
+.museum-landing-hero-actions {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 36px;
+}
+
+.museum-landing-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  min-height: 51px;
+  padding: 14px 21px;
+  border-radius: var(--radius-button);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.museum-landing-button-gold {
+  background: #e1c49c;
+  border: 1px solid #e1c49c;
+  color: #31283e;
+}
+
+.museum-landing-button-gold:hover {
+  background: #d2b58e;
+  border-color: #d2b58e;
+}
+
+.museum-landing-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 0;
+  border: none;
+  border-bottom: 1px solid #cbb18d;
+  background: transparent;
+  color: #f2e5d8;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.museum-landing-text-link:hover {
+  color: #e5cba5;
+}
+
+.museum-landing-intro-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 62px;
+  color: #ae9bb7;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.museum-landing-intro-note svg {
+  color: #cbb292;
+}
+
+/* Museum Artwork Area */
+
+.museum-landing-artwork {
+  min-width: 0;
+  width: 100%;
+  padding: 12px;
+  border-radius: calc(var(--radius-card) + 5px);
+  background: rgba(196, 164, 184, 0.07);
+  border: 1px solid rgba(222, 196, 166, 0.18);
+}
+
+/* No text overlay, no dark image wash.
+   The original image colors remain untouched. */
+
+/* The Discovery Section */
+
+.museum-landing-discover {
+  padding: 110px 0 112px;
+  background: var(--museum-ivory);
+  color: #342d40;
+  border-top: 1px solid #bcaebd;
+}
+
+.museum-landing-label {
+  display: block;
+  color: #796482;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.21em;
+  line-height: 1.6;
+}
+
+.museum-landing-discover-heading {
+  max-width: 920px;
+  margin-bottom: 55px;
+}
+
+.museum-landing-discover-heading h2 {
+  margin: 17px 0 20px;
+  font-family: var(--museum-font-display, Georgia, serif);
+  font-size: clamp(47px, 5.3vw, 82px);
+  font-weight: 400;
+  line-height: 1.02;
+  color: #352b40;
+}
+
+.museum-landing-discover-heading h2 em {
+  color: #85678f;
+}
+
+.museum-landing-discover-heading p {
+  max-width: 670px;
+  margin: 0;
+  color: #64576a;
+  font: 18px/1.7 Georgia, serif;
+}
+
+/* Three Editorial Collection Themes */
+
+.museum-landing-ideas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 23px;
+  margin-bottom: 43px;
+}
+
+.museum-landing-idea {
+  padding: 30px 27px 35px;
+  background: rgba(255, 251, 249, 0.30);
+  border-radius: var(--radius-card);
+  border: 1px solid #c8bac8;
+  min-width: 0;
+}
+
+.museum-landing-idea-number {
+  display: block;
+  margin-bottom: 31px;
+  color: #9476a0;
+  font: italic 25px
+    var(--museum-font-display, Georgia, serif);
+}
+
+.museum-landing-idea h3 {
+  margin: 0 0 12px;
+  color: #392d43;
+  font: 400 clamp(28px, 2.8vw, 40px)/1.1
+    var(--museum-font-display, Georgia, serif);
+}
+
+.museum-landing-idea p {
+  margin: 0;
+  color: #6e6171;
+  font: 15px/1.6 Georgia, serif;
+}
+
+.museum-landing-outline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 18px;
+  border: 1px solid #907c97;
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: #46364e;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.museum-landing-outline-link:hover {
+  background: #d4c7d4;
+}
+
+/* Final Invitation */
+
+.museum-landing-invitation {
+  padding: 100px 24px 110px;
+  text-align: center;
+  color: #f1e5dd;
+  background: var(--museum-deep-violet);
+  border-top: 1px solid #b69b78;
+}
+
+.museum-landing-invitation-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 760px;
+  margin: auto;
+}
+
+.museum-landing-invitation-inner > svg {
+  color: #ddc39e;
+}
+
+.museum-landing-invitation .museum-landing-label {
+  color: #d7bd9c;
+}
+
+.museum-landing-invitation h2 {
+  margin: 5px 0;
+  color: #f7ece3;
+  font: 400 clamp(51px, 5.6vw, 84px)/1
+    var(--museum-font-display, Georgia, serif);
+}
+
+.museum-landing-invitation h2 em {
+  color: #d0b4db;
+}
+
+.museum-landing-invitation p {
+  max-width: 650px;
+  margin: 0;
+  color: #d6c9d9;
+  font: 18px/1.7 Georgia, serif;
+}
+
+.museum-landing-button-dark {
+  margin-top: 10px;
+  background: #e1c49c;
+  border: 1px solid #e1c49c;
+  color: #322b3f;
+}
+
+.museum-landing-button-dark:hover {
+  background: #d2b58e;
+}
+
+.museum-landing-invitation small {
+  max-width: 420px;
+  color: #b8a7c2;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .museum-landing-hero-grid {
+    grid-template-columns: minmax(260px, 0.9fr)
+      minmax(0, 1.2fr);
+    gap: 30px;
+  }
+
+  .museum-landing-intro h1 {
+    font-size: clamp(47px, 5vw, 68px);
+  }
+
+  .museum-landing-intro-description {
+    font-size: 16px;
+  }
+
+  .museum-landing-intro-note {
+    margin-top: 40px;
+  }
+}
+
+/* Mobile / Small Tablet */
+
+@media (max-width: 850px) {
+  .museum-landing-hero {
+    min-height: 0;
+    padding: 165px
+      22px
+      65px;
+  }
+
+  .museum-landing-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 37px;
+  }
+
+  .museum-landing-intro {
+    max-width: 660px;
+  }
+
+  .museum-landing-intro h1 {
+    font-size: clamp(52px, 9vw, 78px);
+  }
+
+  .museum-landing-intro-note {
+    margin-top: 30px;
+  }
+
+  .museum-landing-artwork {
+    padding: 7px;
+  }
+
+  .museum-landing-discover {
+    padding: 75px 0 85px;
+  }
+
+  .museum-landing-ideas {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .museum-landing-idea-number {
+    margin-bottom: 20px;
+  }
+
+  .museum-landing-invitation {
+    padding: 80px 20px 90px;
+  }
+}
+
+/* Very Small Screens */
+
+@media (max-width: 450px) {
+  .museum-landing-hero {
+    padding-top: 170px;
+  }
+
+  .museum-landing-kicker {
+    font-size: 9px;
+    letter-spacing: 0.13em;
+  }
+
+  .museum-landing-intro h1 {
+    font-size: clamp(46px, 12vw, 61px);
+  }
+
+  .museum-landing-intro-description {
+    font-size: 16px;
+  }
+
+  .museum-landing-discover-heading h2 {
+    font-size: 47px;
+  }
+
+  .museum-landing-invitation h2 {
+    font-size: 49px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .museum-landing *,
+  .museum-landing *::before,
+  .museum-landing *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* A quiet tonal bridge: the frame is unchanged while the surrounding gallery moves from violet into muted stone as visitors scroll normally. */
+
+.museum-landing-hero {
+  padding-bottom: clamp(80px, 8vw, 135px);
+}
+
+.museum-landing-discover {
+  position: relative;
+  border-top: 1px solid rgba(222,195,157,.28);
+  background: linear-gradient(180deg, #65566a 0, #aa9aaf 105px, #cbc0cd 200px, var(--museum-ivory) 360px);
+}
+
+.museum-landing-hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 86px;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, #65566a);
+}
+
+.museum-landing-button,
+.museum-landing-outline-link {
+  border-radius: var(--radius-button);
+}
+
+.museum-landing-text-link {
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .museum-landing-hero::after {
+    transition: none;
+  }
+}
+
+/* ---------- Landing refinements ---------- */
+
+.landing-journey-head {
+  display: grid;
+  grid-template-columns: minmax(0,1.15fr) minmax(280px,390px);
+  align-items: start;
+  gap: 34px;
+}
+
+.landing-journey-head p {
+  max-width: 390px;
+  margin-top: 34px;
+}
+
+.landing-journey-steps {
+  gap: 18px;
+  border: 0;
+}
+
+.landing-journey-steps article {
+  position: relative;
+  border: 1px solid rgba(214, 183, 142, 0.22);
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(72,52,87,0.34), rgba(34,25,43,0.56));
+  backdrop-filter: blur(6px);
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  overflow: hidden;
+}
+
+.landing-journey-steps article::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(230,200,151,.68), transparent);
+}
+
+.landing-journey-steps article:nth-child(2) {
+  transform: translateY(22px);
+}
+
+.landing-journey-steps article:nth-child(3) {
+  transform: translateY(44px);
+}
+
+.landing-journey-steps article:hover {
+  transform: translateY(10px);
+  border-color: rgba(230,200,151,.45);
+  box-shadow: 0 18px 42px rgba(11,8,20,.28);
+}
+
+.landing-step-mark {
+  margin-bottom: 48px;
+}
+
+@media (max-width: 1000px) {
+  .landing-journey-head {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .landing-journey-head p {
+    margin-top: 8px;
+  }
+
+  .landing-journey-steps article:nth-child(2),
+  .landing-journey-steps article:nth-child(3) {
+    transform: none;
+  }
+}

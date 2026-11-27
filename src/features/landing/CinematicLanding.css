@@ -1,0 +1,362 @@
+/* Cinematic landing - reuses the actual 3D museum architecture and collection. */
+
+.cinematic-landing .cinematic-hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: min(910px,100svh);
+  min-height: clamp(740px,100svh,1080px);
+  background: #171321;
+  overflow: hidden;
+}
+
+.cinematic-museum-canvas,.cinematic-museum-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+}
+
+.cinematic-museum-canvas canvas {
+  width: 100%!important;
+  height: 100%!important;
+  display: block;
+  pointer-events: none;
+}
+
+.cinematic-museum-fallback {
+  background: radial-gradient(circle at 50% 30%,#54415d,#241b30 58%,#17121f);
+}
+
+.cinematic-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: linear-gradient(90deg,#141020eF 0%,#171222D5 27%,#22162C78 53%,#170F2666 100%),linear-gradient(0deg,#191221F5 0%,transparent 32%,#130d1b55 100%);
+}
+
+.cinematic-film-grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .20;
+  background: repeating-linear-gradient(0deg,transparent,transparent 3px,#fff2 4px,transparent 5px);
+  mix-blend-mode: soft-light;
+}
+
+.cinematic-hero-content {
+  position: relative;
+  z-index: 1;
+  width: min(100%,1500px);
+  margin: 0 auto;
+  padding: clamp(170px,21vh,280px) clamp(28px,7vw,105px) 210px;
+}
+
+.cinematic-hero-content h1 {
+  max-width: 860px;
+  margin: 21px 0 20px;
+  font: 400 clamp(65px,7.1vw,125px)/.91 var(--museum-font-display,Georgia,serif);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.cinematic-hero-content h1 em {
+  color: #dac0e1;
+  font-weight: 400;
+}
+
+.cinematic-hero-content p {
+  max-width: 580px;
+  margin: 25px 0 31px;
+  font: 400 clamp(18px,1.6vw,23px)/1.48 var(--museum-font-display,Georgia,serif);
+  color: #e5dce7;
+  text-shadow: 0 1px 12px #17101d66;
+}
+
+.cinematic-hero-content .reimagined-overline {
+  color: #f2d6a7;
+}
+
+.cinematic-hero-content .reimagined-main-cta {
+  box-shadow: 0 20px 44px #0d0a1780;
+}
+
+.cinematic-hero-content .reimagined-hero-assurance {
+  color: #d9c6dc;
+}
+
+.cinematic-shot-panel {
+  position: absolute;
+  z-index: 2;
+  right: clamp(24px,6vw,98px);
+  bottom: clamp(50px,6.4vw,92px);
+  min-width: 280px;
+  max-width: 340px;
+  padding: 22px 25px;
+  border: 1px solid #e3c69d55;
+  border-radius: 12px;
+  background: #1a1425B5;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 14px 50px #09071366;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cinematic-shot-index {
+  font: 700 10px var(--museum-font-body,Manrope,sans-serif);
+  letter-spacing: .2em;
+  color: #e7c998;
+}
+
+.cinematic-shot-panel strong {
+  font: 400 27px/1.08 var(--museum-font-display,Georgia,serif);
+  color: #fff2e6;
+}
+
+.cinematic-shot-panel small {
+  font-size: 10px;
+  color: #d4c1d8;
+  letter-spacing: .04em;
+}
+
+.cinematic-shot-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 9px;
+}
+
+.cinematic-shot-selector {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.cinematic-shot-selector button {
+  display: block;
+  flex: 1;
+  height: 19px;
+  padding: 7px 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cinematic-shot-selector button span {
+  display: block;
+  height: 2px;
+  border-radius: 9px;
+  background: #f4e2ca4d;
+  transition: background .25s,height .25s;
+}
+
+.cinematic-shot-selector button.active span {
+  height: 3px;
+  background: #e8c28d;
+}
+
+.cinematic-play {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #f1d1a36b;
+  border-radius: 50%;
+  background: #ffffff0a;
+  color: #f4e3d3;
+  cursor: pointer;
+}
+
+.cinematic-silent {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #c5b6c9;
+  white-space: nowrap;
+  font: 700 8px var(--museum-font-body,Manrope,sans-serif);
+  letter-spacing: .12em;
+}
+
+.cinematic-discover {
+  position: absolute;
+  z-index: 2;
+  bottom: clamp(51px,7vw,98px);
+  left: clamp(28px,7vw,105px);
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  color: #f0d9b7;
+  font: 700 10px var(--museum-font-body,Manrope,sans-serif);
+  text-decoration: none;
+  letter-spacing: .18em;
+}
+
+.cinematic-discover span {
+  font-size: 22px;
+}
+
+.cinematic-shot-panel button:focus-visible,.cinematic-hero-content button:focus-visible,.cinematic-discover:focus-visible {
+  outline: 3px solid #e6c28b;
+  outline-offset: 4px;
+}
+
+@media(max-width:1000px) {
+  .cinematic-hero-content {
+    padding-top: 175px;
+  }
+
+  .cinematic-hero-content h1 {
+    max-width: 750px;
+  }
+
+  .cinematic-hero-shade {
+    background: linear-gradient(90deg,#171222E8,#171222A1 72%,#17122280),linear-gradient(0deg,#171222E9,transparent 45%);
+  }
+}
+
+@media(max-width:720px) {
+  .cinematic-landing .cinematic-hero {
+    min-height: 800px;
+    min-height: 100svh;
+  }
+
+  .cinematic-hero-content {
+    padding: 165px 23px 245px;
+  }
+
+  .cinematic-hero-content h1 {
+    font-size: clamp(51px,11vw,76px);
+  }
+
+  .cinematic-hero-content p {
+    font-size: 18px;
+  }
+
+  .cinematic-shot-panel {
+    left: 23px;
+    right: 23px;
+    bottom: 51px;
+    max-width: none;
+    min-width: 0;
+    padding: 15px 18px;
+  }
+
+  .cinematic-shot-panel strong {
+    font-size: 23px;
+  }
+
+  .cinematic-discover {
+    display: none;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .cinematic-film-grain {
+    display: none;
+  }
+}
+
+/* Keep the actual museum's still image visible until 3D textures have loaded. */
+
+.cinematic-museum-poster {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%,#554064,#261d31 70%);
+}
+
+.cinematic-museum-canvas canvas {
+  position: relative;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.cinematic-museum-canvas.cinematic-scene-ready canvas {
+  opacity: 1;
+}
+
+/* An elegant editorial dissolve covers each deliberate camera cut. */
+
+.cinematic-shot-dissolve {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: #1b1324;
+  animation: cinematic-dissolve .95s ease-out both;
+}
+
+@keyframes cinematic-dissolve {
+  0% {
+    opacity: .85;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .cinematic-shot-dissolve {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* The cinematic preview uses a dedicated loading state. */
+
+.cinematic-museum-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 17px;
+  background: radial-gradient(ellipse at 50% 36%,#574468 0%,#271e35 48%,#17111f 100%);
+  pointer-events: none;
+  color: #e8d0a9;
+}
+
+.cinematic-loading-symbol {
+  font: normal 105px/1 Georgia,serif;
+  color: #e8c88b;
+  text-shadow: 0 0 75px #e4c19395;
+  animation: cinematic-gate-glow 2.4s ease-in-out infinite alternate;
+}
+
+.cinematic-loading-text {
+  font: 700 10px var(--museum-font-body,Manrope,sans-serif);
+  letter-spacing: .33em;
+  color: #dfceb9;
+}
+
+.cinematic-loading-line {
+  width: 90px;
+  height: 1px;
+  overflow: hidden;
+  background: linear-gradient(90deg,transparent,#edd2a7,transparent);
+  animation: cinematic-gate-glow 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes cinematic-gate-glow {
+  from {
+    opacity: .48;
+    transform: scale(.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .cinematic-loading-symbol,.cinematic-loading-line {
+    animation: none;
+  }
+}
