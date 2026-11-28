@@ -2,6 +2,7 @@
 
 import { Sparkles, ArrowUpRight } from 'lucide-react';
 import type { Page } from '../../types/page';
+import { publicAsset } from '../../services/publicAsset';
 
 type FooterProps = {
   go: (page: Page) => void;
@@ -14,7 +15,7 @@ export function Footer({ go, userId }: FooterProps) {
       <div className="dream-footer-inner">
         <div className="dream-footer-top">
           <div className="dream-footer-identity">
-            <img className="dream-footer-logo" src="/images/logo.png" alt="" aria-hidden="true" />
+            <img className="dream-footer-logo" src={publicAsset('/images/logo.png')} alt="" aria-hidden="true" />
             <div>
               <strong>PROVENANCE</strong>
               <span>Museum of Things That Never Existed</span>

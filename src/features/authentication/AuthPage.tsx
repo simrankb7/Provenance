@@ -2,9 +2,11 @@
 
 import { useState, type FormEvent } from 'react';
 import type { User } from 'firebase/auth';
+import { publicAsset } from '../../services/publicAsset';
 import {
   ArrowLeft,
   ArrowRight,
+  CircleAlert,
   Eye,
   EyeOff,
   Sparkles
@@ -24,6 +26,8 @@ export type AuthMode = 'signin' | 'signup' | 'reset';
 
 type AuthPageProps = {
   onAuthenticated: (user: User) => void;
+  onAuthStarting: () => void;
+  onAuthFailed: () => void;
   onDemo: () => void;
   onBack: () => void;
   initialMode?: AuthMode;
@@ -74,6 +78,8 @@ function getAuthError(error: unknown): string {
 
 export function AuthPage({
   onAuthenticated,
+  onAuthStarting,
+  onAuthFailed,
   onBack,
   initialMode = 'signin'
 }: AuthPageProps) {
@@ -88,6 +94,16 @@ export function AuthPage({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+
+  const showEntrance = async () => {
+    onAuthStarting();
+
+    await new Promise<void>(resolve => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => resolve());
+      });
+    });
+  };
 
   const changeMode = (next: AuthMode) => {
     setMode(next);
@@ -106,14 +122,39 @@ export function AuthPage({
     setError('');
     setNotice('');
 
+    if (mode === 'signup' && !username.trim()) {
+      setError('Please enter a username.');
+      return;
+    }
+
+    if (mode === 'signup' && username.trim().length < 3) {
+      setError('Choose a username with at least 3 characters.');
+      return;
+    }
+
+    if (!email.trim()) {
+      setError('Please enter your email address.');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+
+    if (mode !== 'reset' && !password) {
+      setError('Please enter your password.');
+      return;
+    }
+
     if (mode === 'signup') {
-      if (username.trim().length < 3) {
-        setError('Choose a username with at least 3 characters.');
+      if (password.length < 8) {
+        setError('Your password must contain at least 8 characters.');
         return;
       }
 
-      if (password.length < 8) {
-        setError('Your password must contain at least 8 characters.');
+      if (!confirmPassword) {
+        setError('Please confirm your password.');
         return;
       }
 
@@ -124,6 +165,10 @@ export function AuthPage({
     }
 
     setBusy(true);
+
+    if (mode !== 'reset') {
+      await showEntrance();
+    }
 
     try {
       if (mode === 'signup') {
@@ -146,6 +191,9 @@ export function AuthPage({
         );
       }
     } catch (err) {
+      if (mode !== 'reset') {
+        onAuthFailed();
+      }
       setError(getAuthError(err));
     } finally {
       setBusy(false);
@@ -159,11 +207,14 @@ export function AuthPage({
     setNotice('');
     setBusy(true);
 
+    await showEntrance();
+
     try {
       const user = await googleSignIn();
 
       onAuthenticated(user);
     } catch (err) {
+      onAuthFailed();
       setError(getAuthError(err));
     } finally {
       setBusy(false);
@@ -218,7 +269,7 @@ export function AuthPage({
           <div className="museum-auth-panel-inner">
             <div className="museum-auth-brand-lockup">
               <div className="museum-auth-emblem museum-auth-brand-emblem">
-                <img src="/images/logo.png" alt="Provenance emblem" />
+                <img src={publicAsset('/images/logo.png')} alt="Provenance emblem" />
               </div>
               <div className="museum-auth-wordmark">
                 <strong>PROVENANCE</strong>
@@ -255,6 +306,7 @@ export function AuthPage({
             <form
               className="museum-auth-form"
               onSubmit={handleSubmit}
+              noValidate
             >
               {mode === 'signup' && (
                 <label className="museum-auth-field">
@@ -365,7 +417,8 @@ export function AuthPage({
 
               {error && (
                 <div className="museum-auth-error" role="alert">
-                  {error}
+                  <CircleAlert size={17} aria-hidden="true" />
+                  <span>{error}</span>
                 </div>
               )}
 

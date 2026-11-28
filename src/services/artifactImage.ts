@@ -42,6 +42,10 @@ export async function generateArtifactImage(args: {
   kind?: CreationKind;
 }): Promise<string> {
 
+  if (import.meta.env.VITE_PUBLIC_DEMO === 'true') {
+    throw new Error('Cloud image generation is unavailable in the public demo.');
+  }
+
   if (
     import.meta.env.VITE_ENABLE_PAID_IMAGE_GENERATION !==
     'true'

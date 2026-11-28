@@ -45,6 +45,14 @@ import './styles/index.css';
 
 type VisitorMode = 'guest' | 'demo' | 'account';
 
+const PUBLIC_DEMO = import.meta.env.VITE_PUBLIC_DEMO === 'true';
+console.log('Vite mode:', import.meta.env.MODE);
+console.log('Public demo:', PUBLIC_DEMO);
+console.log(
+  'Paid image generation:',
+  import.meta.env.VITE_ENABLE_PAID_IMAGE_GENERATION
+);
+
 function messageFrom(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
@@ -85,18 +93,120 @@ function forgetOpenWorld(uid: string | null): void {
   }
 }
 
+const ACCOUNT_PAGE_KEY_PREFIX = 'provenance:account-page:';
+
+function accountPageStorageKey(uid: string): string {
+  return `${ACCOUNT_PAGE_KEY_PREFIX}${uid}`;
+}
+
+function rememberAccountPage(uid: string | null, destination: Page): void {
+  if (!uid) return;
+  try {
+    sessionStorage.setItem(
+      accountPageStorageKey(uid),
+      destination === 'archive' ? 'archive' : 'museum'
+    );
+  } catch {
+    // Storage restrictions should not affect navigation.
+  }
+}
+
+function readAccountPage(uid: string): Page {
+  try {
+    return sessionStorage.getItem(accountPageStorageKey(uid)) === 'archive'
+      ? 'archive'
+      : 'museum';
+  } catch {
+    return 'museum';
+  }
+}
+
+function forgetAccountPage(uid: string | null): void {
+  if (!uid) return;
+  try {
+    sessionStorage.removeItem(accountPageStorageKey(uid));
+  } catch {
+    // Storage is optional.
+  }
+}
+
+const PUBLIC_DEMO_SESSION_KEY = 'provenance:public-demo-active-v1';
+const PUBLIC_DEMO_PAGE_KEY = 'provenance:public-demo-page-v1';
+const PUBLIC_DEMO_WORLD_KEY = 'provenance:public-demo-world-v1';
+
+function hasPublicDemoSession(): boolean {
+  if (!PUBLIC_DEMO) return false;
+
+  try {
+    return sessionStorage.getItem(PUBLIC_DEMO_SESSION_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+function readPublicDemoWorld(): string | null {
+  if (!hasPublicDemoSession()) return null;
+
+  try {
+    return sessionStorage.getItem(PUBLIC_DEMO_WORLD_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function readPublicDemoPage(): Page {
+  if (!hasPublicDemoSession()) return 'landing';
+
+  try {
+    const savedPage = sessionStorage.getItem(PUBLIC_DEMO_PAGE_KEY);
+
+    if (savedPage === 'archive') return 'archive';
+    if (savedPage === 'tour' && readPublicDemoWorld()) return 'tour';
+
+    return 'museum';
+  } catch {
+    return 'museum';
+  }
+}
+
+function rememberPublicDemoSession(): void {
+  if (!PUBLIC_DEMO) return;
+
+  try {
+    sessionStorage.setItem(PUBLIC_DEMO_SESSION_KEY, 'true');
+    sessionStorage.setItem(PUBLIC_DEMO_PAGE_KEY, 'museum');
+    sessionStorage.removeItem(PUBLIC_DEMO_WORLD_KEY);
+  } catch {
+    // Storage is optional: demo entry must keep working regardless.
+  }
+}
+
+function forgetPublicDemoSession(): void {
+  if (!PUBLIC_DEMO) return;
+
+  try {
+    sessionStorage.removeItem(PUBLIC_DEMO_SESSION_KEY);
+    sessionStorage.removeItem(PUBLIC_DEMO_PAGE_KEY);
+    sessionStorage.removeItem(PUBLIC_DEMO_WORLD_KEY);
+  } catch {
+    // Storage is optional: demo exit must keep working regardless.
+  }
+}
+
 export default function App() {
 
-  const [page, setPage] = useState<Page>('landing');
+  const [page, setPage] = useState<Page>(
+    () => readPublicDemoPage()
+  );
 
   const [visitorMode, setVisitorMode] =
-    useState<VisitorMode>('guest');
+    useState<VisitorMode>(() => hasPublicDemoSession() ? 'demo' : 'guest');
 
   const [firebaseUser, setFirebaseUser] =
     useState<User | null>(null);
 
   const [authReady, setAuthReady] = useState(
-    !firebaseEnabled
+    PUBLIC_DEMO || !firebaseEnabled
   );
 
   /**
@@ -112,7 +222,7 @@ export default function App() {
 
   const [worlds, setWorlds] = useState<MuseumWorld[]>([]);
   const [selectedId, setSelectedId] =
-    useState<string | null>(null);
+    useState<string | null>(() => readPublicDemoWorld());
 
   const [error, setError] = useState('');
   const [saveState, setSaveState] = useState('');
@@ -126,13 +236,29 @@ export default function App() {
   const [enteringGrandHall, setEnteringGrandHall] =
     useState(false);
 
+  const [demoEntering, setDemoEntering] = useState(false);
+  const [demoRestoring, setDemoRestoring] = useState(
+    () => hasPublicDemoSession()
+  );
+
+  const [initialAccountRestoration, setInitialAccountRestoration] =
+    useState(false);
+  const [refreshMinimumElapsed, setRefreshMinimumElapsed] =
+    useState(false);
+  const initialAuthCheckedRef = useRef(false);
+
   const [accountEntrance, setAccountEntrance] = useState(false);
   const [accountEntranceRevealing, setAccountEntranceRevealing] =
     useState(false);
   const accountEntranceStartedAt = useRef(0);
+  const authFlowOpenRef = useRef(false);
 
-  const ACCOUNT_ENTRANCE_MIN_MS = 700;
-  const ACCOUNT_ENTRANCE_REVEAL_MS = 600;
+  // Compact branded transitions; the cinematic homepage intro stays unchanged.
+  const REFRESH_LOADING_MIN_MS = 1200;
+  const ACCOUNT_ENTRANCE_MIN_MS = 1000;
+  const ACCOUNT_ENTRANCE_REVEAL_MS = 350;
+  const GRAND_HALL_ENTRANCE_MS = 1100;
+  const DEMO_LOADING_MS = 1100;
 
   const worldsRef = useRef<MuseumWorld[]>([]);
 
@@ -144,12 +270,49 @@ export default function App() {
     Map<string, MuseumWorld>
   >(new Map());
 
-  const visitorModeRef = useRef<VisitorMode>('guest');
+  const visitorModeRef = useRef<VisitorMode>(
+    hasPublicDemoSession() ? 'demo' : 'guest'
+  );
 
   // Restore once, after Firestore has supplied this user's worlds.
   const restoredForUidRef = useRef<string | null>(null);
 
   const isDemo = visitorMode === 'demo';
+
+  /** Let demo entry and demo refresh complete independently of Firebase. */
+  useEffect(() => {
+    if (!demoEntering && !demoRestoring) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const timer = window.setTimeout(() => {
+      setDemoEntering(false);
+      setDemoRestoring(false);
+    }, reducedMotion ? 0 : DEMO_LOADING_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [demoEntering, demoRestoring]);
+
+  /** Remember the current public demo page across refreshes. */
+  useEffect(() => {
+    if (!PUBLIC_DEMO || visitorMode !== 'demo') return;
+
+    try {
+      if (page === 'tour') {
+        if (!selectedId) return;
+
+        sessionStorage.setItem(PUBLIC_DEMO_WORLD_KEY, selectedId);
+        sessionStorage.setItem(PUBLIC_DEMO_PAGE_KEY, 'tour');
+      } else {
+        sessionStorage.setItem(
+          PUBLIC_DEMO_PAGE_KEY,
+          page === 'archive' ? 'archive' : 'museum'
+        );
+        sessionStorage.removeItem(PUBLIC_DEMO_WORLD_KEY);
+      }
+    } catch {
+      // Storage is optional: navigation must keep working regardless.
+    }
+  }, [visitorMode, page, selectedId]);
 
   const userId =
     visitorMode === 'demo'
@@ -191,29 +354,82 @@ export default function App() {
   };
 
 
+  const startAccountEntrance = () => {
+    if (accountEntranceStartedAt.current !== 0) return;
+
+    accountEntranceStartedAt.current = Date.now();
+    setAccountEntranceRevealing(false);
+    setAccountEntrance(true);
+  };
+
+  const beginAuthentication = () => {
+    authFlowOpenRef.current = true;
+    startAccountEntrance();
+  };
+
+  const cancelAuthentication = () => {
+    authFlowOpenRef.current = false;
+    accountEntranceStartedAt.current = 0;
+    setAccountEntranceRevealing(false);
+    setAccountEntrance(false);
+  };
+
   useEffect(() => {
-    if (!firebaseEnabled) return;
+    if (PUBLIC_DEMO || !firebaseEnabled) return;
+
+    const timer = window.setTimeout(() => {
+      setRefreshMinimumElapsed(true);
+    }, REFRESH_LOADING_MIN_MS);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, []);
+
+
+  useEffect(() => {
+    if (PUBLIC_DEMO || !firebaseEnabled) return;
 
     return listenForUser(user => {
+      const isInitialAuthCheck = !initialAuthCheckedRef.current;
+      if (isInitialAuthCheck) {
+        initialAuthCheckedRef.current = true;
+
+        if (user && visitorModeRef.current !== 'demo') {
+          setInitialAccountRestoration(true);
+        }
+      }
+
       setFirebaseUser(user);
       setAuthReady(true);
 
       if (user) {
         /* Demo remains independent until the visitor explicitly enters their real account. */
         if (visitorModeRef.current !== 'demo') {
+          if (authFlowOpenRef.current) {
+            startAccountEntrance();
+          }
+          authFlowOpenRef.current = false;
           visitorModeRef.current = 'account';
           setVisitorMode('account');
 
-          // Signed-in visitors go directly to My Museum.
+          // On a restored session, retain Archive if that was the last account page.
+          // A fresh sign-in still goes to My Museum.
           setAuthOpen(false);
           setPage(previous =>
-            previous === 'landing' ? 'museum' : previous
+            previous === 'landing'
+              ? (isInitialAuthCheck ? readAccountPage(user.uid) : 'museum')
+              : previous
           );
         }
       } else if (
         visitorModeRef.current === 'account'
       ) {
         clearPendingSaves();
+        authFlowOpenRef.current = false;
+        accountEntranceStartedAt.current = 0;
+        setAccountEntrance(false);
+        setAccountEntranceRevealing(false);
         visitorModeRef.current = 'guest';
         setVisitorMode('guest');
         setWorlds([]);
@@ -232,12 +448,34 @@ export default function App() {
   useEffect(() => {
     clearPendingSaves();
     setSaveState('');
-    setSelectedId(null);
 
     if (visitorMode === 'demo') {
-      replaceWorlds(loadLocalWorlds());
+      const savedWorlds = loadLocalWorlds();
+      replaceWorlds(savedWorlds);
+
+      if (PUBLIC_DEMO && readPublicDemoPage() === 'tour') {
+        const rememberedId = readPublicDemoWorld();
+        const rememberedWorld = savedWorlds.find(
+          world => world.id === rememberedId && world.status !== 'trashed'
+        );
+
+        if (rememberedWorld) {
+          setSelectedId(rememberedWorld.id);
+          setCreationIntent(null);
+          setCreationRoomId(null);
+          setPage('tour');
+        } else {
+          setSelectedId(null);
+          setPage('museum');
+        }
+      } else {
+        setSelectedId(null);
+      }
+
       return;
     }
+
+    setSelectedId(null);
 
     if (
       visitorMode !== 'account' ||
@@ -363,8 +601,12 @@ export default function App() {
     }
 
     // Leaving the Grand Hall is intentional: don't restore it on refresh.
-    if (next !== 'tour' && visitorModeRef.current === 'account') {
-      forgetOpenWorld(firebaseUser?.uid ?? null);
+    if (visitorModeRef.current === 'account') {
+      // Archive/dashboard selection is saved by UID, separately from open world.
+      rememberAccountPage(firebaseUser?.uid ?? null, next);
+      if (next !== 'tour') {
+        forgetOpenWorld(firebaseUser?.uid ?? null);
+      }
     }
 
     setAuthOpen(false);
@@ -379,13 +621,14 @@ export default function App() {
   const openAuth = (
     mode: AuthMode = 'signin'
   ) => {
-    if (!firebaseEnabled) {
+    if (PUBLIC_DEMO || !firebaseEnabled) {
       enterDemo();
       return;
     }
 
     setError('');
     setAuthMode(mode);
+    authFlowOpenRef.current = true;
     setAuthOpen(true);
 
     window.scrollTo({
@@ -395,7 +638,10 @@ export default function App() {
   };
 
   const enterDemo = () => {
+    setDemoEntering(true);
+    authFlowOpenRef.current = false;
     clearPendingSaves();
+    rememberPublicDemoSession();
     setMode('demo');
     replaceWorlds(loadLocalWorlds());
     setSelectedId(null);
@@ -408,13 +654,14 @@ export default function App() {
   };
 
   const authenticated = (user: User) => {
+    forgetAccountPage(user.uid);
     forgetOpenWorld(user.uid);
     restoredForUidRef.current = user.uid;
     clearPendingSaves();
 
+    startAccountEntrance();
     accountEntranceStartedAt.current = Date.now();
-    setAccountEntranceRevealing(false);
-    setAccountEntrance(true);
+    authFlowOpenRef.current = false;
 
     setFirebaseUser(user);
     setMode('account');
@@ -446,7 +693,10 @@ export default function App() {
     if (
       visitorModeRef.current === 'demo'
     ) {
+      setDemoEntering(false);
+      setDemoRestoring(false);
       clearPendingSaves();
+      forgetPublicDemoSession();
       setMode('guest');
       replaceWorlds([]);
       setSelectedId(null);
@@ -461,6 +711,7 @@ export default function App() {
       try {
         await logout();
         forgetOpenWorld(firebaseUser?.uid ?? null);
+        forgetAccountPage(firebaseUser?.uid ?? null);
       } catch (err) {
         setError(messageFrom(err));
       }
@@ -541,6 +792,10 @@ export default function App() {
       clearTimeout(oldTimer);
     }
 
+    if (oldTimer) {
+      clearTimeout(oldTimer);
+    }
+
     const uid = userId;
 
     const timer = setTimeout(() => {
@@ -608,7 +863,6 @@ export default function App() {
     go('tour');
   };
 
-  // Short transition while the gallery mounts.
   useEffect(() => {
     if (
       !enteringGrandHall ||
@@ -619,7 +873,9 @@ export default function App() {
 
     const timer = window.setTimeout(
       () => setEnteringGrandHall(false),
-      980
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 0
+        : GRAND_HALL_ENTRANCE_MS
     );
 
     return () => {
@@ -951,11 +1207,19 @@ export default function App() {
     firebaseUser !== null &&
     worldsReadyForUid !== firebaseUser.uid;
 
+  const holdingInitialAccountRefresh =
+    initialAccountRestoration &&
+    visitorMode === 'account' &&
+    !accountEntrance &&
+    !refreshMinimumElapsed;
+
   useEffect(() => {
     if (
       !accountEntrance ||
       accountEntranceRevealing ||
       !authReady ||
+      visitorMode !== 'account' ||
+      !firebaseUser ||
       restoringAccountWorld
     ) {
       return;
@@ -972,7 +1236,7 @@ export default function App() {
     }, remaining);
 
     return () => window.clearTimeout(timer);
-  }, [accountEntrance, accountEntranceRevealing, authReady, restoringAccountWorld]);
+  }, [accountEntrance, accountEntranceRevealing, authReady, visitorMode, firebaseUser, restoringAccountWorld]);
 
   useEffect(() => {
     if (!accountEntranceRevealing) return;
@@ -981,17 +1245,37 @@ export default function App() {
     const timer = window.setTimeout(() => {
       setAccountEntrance(false);
       setAccountEntranceRevealing(false);
+      accountEntranceStartedAt.current = 0;
     }, reducedMotion ? 0 : ACCOUNT_ENTRANCE_REVEAL_MS);
 
     return () => window.clearTimeout(timer);
   }, [accountEntranceRevealing]);
 
-  if (!authReady || (restoringAccountWorld && !accountEntrance)) {
+
+  if (demoRestoring && visitorMode === 'demo') {
     return (
-      <div className="dream-app">
+      <div className="dream-app museum-refresh-loading">
+        <BrandLoadingOverlay variant="brief" label="Opening your collection" />
+      </div>
+    );
+  }
+
+  /**
+   * Initial loading is isolated from normal account sign-in,
+   * Grand Hall navigation, and the landing-page cinematic intro.
+   *
+   * The museum-refresh-loading class applies only here.
+   */
+  if (
+    !authReady ||
+    (restoringAccountWorld && !accountEntrance) ||
+    holdingInitialAccountRefresh
+  ) {
+    return (
+      <div className="dream-app museum-refresh-loading">
         <BrandLoadingOverlay
           variant="brief"
-          label={restoringAccountWorld
+          label={restoringAccountWorld || holdingInitialAccountRefresh
             ? 'Opening your collection'
             : 'Preparing your museum'}
         />
@@ -1025,6 +1309,8 @@ export default function App() {
             onClick={() => setError('')}
             aria-label="Dismiss error"
           >
+            {error}
+
             <X size={16} />
           </button>
         </div>
@@ -1034,8 +1320,13 @@ export default function App() {
         <AuthPage
           initialMode={authMode}
           onAuthenticated={authenticated}
+          onAuthStarting={beginAuthentication}
+          onAuthFailed={cancelAuthentication}
           onDemo={enterDemo}
-          onBack={() => setAuthOpen(false)}
+          onBack={() => {
+            authFlowOpenRef.current = false;
+            setAuthOpen(false);
+          }}
         />
       ) : (
         <>
@@ -1067,6 +1358,7 @@ export default function App() {
                 initialCreation={creationIntent}
                 initialRoomId={creationRoomId}
                 saveState={saveState}
+                entranceComplete={!enteringGrandHall}
               />
             )}
 
@@ -1120,16 +1412,25 @@ export default function App() {
         </>
       )}
 
+      {demoEntering && visitorMode === 'demo' && (
+        <div className="museum-demo-entrance" style={{ position: 'fixed', inset: 0, zIndex: 99999, background: '#100c17' }}>
+          <BrandLoadingOverlay variant="brief" label="Opening your collection" />
+        </div>
+      )}
+
       {enteringGrandHall &&
         page === 'tour' && (
-          <BrandLoadingOverlay
-            variant="brief"
-            label="Entering the Grand Hall"
-          />
+          <div className="museum-grand-hall-entrance" style={{ position: 'fixed', inset: 0, zIndex: 99998, background: '#292039' }}>
+            <BrandLoadingOverlay
+              variant="brief"
+              label="Entering the Grand Hall"
+            />
+          </div>
         )}
 
       {accountEntrance && (
         <div
+          className="museum-account-entrance"
           style={{
             position: 'fixed',
             inset: 0,

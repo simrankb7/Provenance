@@ -8,6 +8,8 @@ import { readCuratorInferenceMode, saveCuratorInferenceMode } from '../services/
 import type { MuseumItem, MuseumWorld } from '../types/world';
 import './LivingCurator.css';
 
+const PUBLIC_DEMO = import.meta.env.VITE_PUBLIC_DEMO === 'true';
+
 type Message = CuratorTurn & { id: number; source?: 'ON_DEVICE' | 'IN_CLOUD' | 'DEMO'; requestedMode?: CuratorInferenceMode; elapsedMs?: number };
 
 type Props = { item?: MuseumItem; world: MuseumWorld; onFocusExhibit?: (id: string) => void };
@@ -30,7 +32,7 @@ export function LivingCurator({ item, world, onFocusExhibit }: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [inferenceMode, setInferenceMode] = useState<CuratorInferenceMode>(readCuratorInferenceMode);
-  const changeInference = (mode: CuratorInferenceMode) => { setInferenceMode(mode); saveCuratorInferenceMode(mode); };
+  const changeInference = (mode: CuratorInferenceMode) => { if (PUBLIC_DEMO) return; setInferenceMode(mode); saveCuratorInferenceMode(mode); };
   const nextId = useRef(0);
   const currentRequest = useRef(0);
   const transcriptEnd = useRef<HTMLDivElement>(null);
@@ -51,6 +53,7 @@ export function LivingCurator({ item, world, onFocusExhibit }: Props) {
   useEffect(() => () => { currentRequest.current++; }, []);
 
   const ask = async (value: string) => {
+    if (PUBLIC_DEMO) return;
     const text = value.trim();
     if (busy || !text || text.length > 350) return;
     const history: CuratorTurn[] = messages.slice(-4).map(({ role, text }) => ({ role, text }));
@@ -83,6 +86,7 @@ export function LivingCurator({ item, world, onFocusExhibit }: Props) {
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (PUBLIC_DEMO) return;
     void ask(question);
   };
 
@@ -104,9 +108,9 @@ export function LivingCurator({ item, world, onFocusExhibit }: Props) {
         {messages.length > 0 && <button type="button" className="living-curator-reset" onClick={reset} aria-label="Start a new curator conversation"><RotateCcw size={13} /> New conversation</button>}
       </div>
       <p className="living-curator-intro">{item ? <>Ask about <strong>{item.title}</strong>. Explore its imagined history, mysteries, and meaning.</> : 'Ask about your collection, or choose a real exhibit to explore.'}</p>
-      <CuratorInferenceSelector value={inferenceMode} onChange={changeInference} disabled={busy} />
+      <CuratorInferenceSelector value={inferenceMode} onChange={changeInference} disabled={PUBLIC_DEMO || busy} />
       {messages.length === 0 && <div className="living-curator-suggestions" aria-label="Suggested questions">
-        {suggestions.map(prompt => <button key={prompt} type="button" disabled={busy} onClick={() => void ask(prompt)}><Sparkles size={13} />{prompt}</button>)}
+        {suggestions.map(prompt => <button key={prompt} type="button" disabled={PUBLIC_DEMO || busy} title={PUBLIC_DEMO ? 'AI conversations are unavailable in the public demo' : undefined} onClick={() => void ask(prompt)}><Sparkles size={13} />{prompt}</button>)}
       </div>}
       {messages.length > 0 && <div className="living-curator-transcript" role="log" aria-label="Curator conversation" aria-live="polite">
         {messages.map(message => <div key={message.id} className={`living-curator-message living-curator-${message.role}`}>
@@ -125,8 +129,8 @@ export function LivingCurator({ item, world, onFocusExhibit }: Props) {
       <form className="living-curator-form" onSubmit={submit}>
         <label className="living-curator-question-label" htmlFor={`living-curator-question-${item?.id ?? 'museum'}`}>Your question</label>
         <div className="living-curator-compose">
-          <textarea id={`living-curator-question-${item?.id ?? 'museum'}`} value={question} maxLength={350} rows={2} onChange={event => setQuestion(event.target.value)} placeholder={item ? "What else can you tell me about this discovery?" : "What should I see in this museum?"} disabled={busy} />
-          <button type="submit" disabled={busy || !question.trim()} aria-label="Ask the curator"><Send size={17} /></button>
+          <textarea id={`living-curator-question-${item?.id ?? 'museum'}`} value={question} maxLength={350} rows={2} onChange={event => setQuestion(event.target.value)} placeholder={item ? "What else can you tell me about this discovery?" : "What should I see in this museum?"} disabled={PUBLIC_DEMO || busy} />
+          <button type="submit" disabled={PUBLIC_DEMO || busy || !question.trim()} aria-label="Ask the curator" title={PUBLIC_DEMO ? 'AI conversations are unavailable in the public demo' : undefined}><Send size={17} /></button>
         </div>
       </form>
       {!item && onFocusExhibit && museumExhibits.length > 0 && (
@@ -139,7 +143,7 @@ export function LivingCurator({ item, world, onFocusExhibit }: Props) {
           ))}
         </div>
       )}
-      <p className="living-curator-footnote">The curator invents possible interpretations; your saved exhibit story remains unchanged. Hybrid prefers on-device AI with possible cloud fallback. Local-only and cloud-only are available above; cloud usage may be billed.</p>
+      <p className="living-curator-footnote">{PUBLIC_DEMO ? 'AI conversations are unavailable in this public demo. You can still explore the museum and its exhibits.' : 'AI curator: Hybrid mode uses on-device AI when available and may fall back to the cloud. Cloud usage may incur charges.'}</p>
     </section>
   );
 }

@@ -235,9 +235,19 @@
 }
 
 .museum-auth-error {
-  border: 1px solid #c58e95;
-  background: #f4e1e3;
-  color: #8a3546;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #d4a6b1;
+  background: #f5e7e9;
+  color: #814858;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.museum-auth-error svg {
+  flex-shrink: 0;
+  color: #995568;
 }
 
 .museum-auth-notice {

@@ -7,18 +7,14 @@ import { CINEMATIC_SHOTS, CinematicMuseumPreview } from './CinematicMuseumPrevie
 import { BrandLoadingOverlay } from '../../components/BrandLoadingOverlay';
 import { LandingArtifactPreview } from './LandingArtifactPreview';
 
+const PUBLIC_DEMO = import.meta.env.VITE_PUBLIC_DEMO === 'true';
+
 type LandingPageProps = {
   start: () => void | Promise<void>;
   isDemo: boolean;
   go: (page: Page) => void;
 };
 
-// Only the first public entry in this browser tab plays the full logo-and-sand opening.
-const INTRO_KEY = 'promanance:intro-shown:v1';
-function introAlreadyShown(): boolean {
-  try { return window.sessionStorage.getItem(INTRO_KEY) === 'yes'; }
-  catch { return false; }
-}
 
 /** A cinematic introduction */
 export function LandingPage({ start, isDemo }: LandingPageProps) {
@@ -34,36 +30,29 @@ export function LandingPage({ start, isDemo }: LandingPageProps) {
     return () => { observer.disconnect(); document.documentElement.classList.remove('provenance-scroll-ready'); };
   }, []);
   const [featured, setFeatured] = useState(0);
-  const [shouldShowIntro] = useState(() => !introAlreadyShown());
   const [sceneReady, setSceneReady] = useState(false);
   const [minimumIntroPassed, setMinimumIntroPassed] = useState(false);
   const [openingRevealing, setOpeningRevealing] = useState(false);
-  const [openingFinished, setOpeningFinished] = useState(() => !shouldShowIntro);
-
-  useEffect(() => {
-    if (!shouldShowIntro) return;
-    try { window.sessionStorage.setItem(INTRO_KEY, 'yes'); } catch { /* private browsing */ }
-  }, [shouldShowIntro]);
+  const [openingFinished, setOpeningFinished] = useState(false);
 
   /**
    * The logo gets time to establish itself even on a fast connection. The museum loads behind a
    * full-screen splash, never visibly underneath it.
    */
   useEffect(() => {
-    if (!shouldShowIntro) return;
-    const minimum = window.setTimeout(() => setMinimumIntroPassed(true), 2400);
+    const minimum = window.setTimeout(() => setMinimumIntroPassed(true), 2700);
     const safety = window.setTimeout(() => setSceneReady(true), 11000);
     return () => { window.clearTimeout(minimum); window.clearTimeout(safety); };
-  }, [shouldShowIntro]);
+  }, []);
 
   useEffect(() => {
-    if (!shouldShowIntro || !sceneReady || !minimumIntroPassed || openingRevealing) return;
+    if (!sceneReady || !minimumIntroPassed || openingRevealing) return;
     setOpeningRevealing(true);
   }, [sceneReady, minimumIntroPassed, openingRevealing]);
 
   useEffect(() => {
-    if (!shouldShowIntro || !openingRevealing) return;
-    const finish = window.setTimeout(() => setOpeningFinished(true), 1450);
+    if (!openingRevealing) return;
+    const finish = window.setTimeout(() => setOpeningFinished(true), 1300);
     return () => window.clearTimeout(finish);
   }, [openingRevealing]);
 
@@ -95,7 +84,7 @@ export function LandingPage({ start, isDemo }: LandingPageProps) {
           <h1 id="reimagined-title"><span>What if the</span><span>impossible</span><em>had a history?</em></h1>
           <p>Somewhere between memory and imagination, a thousand untold histories are waiting. Dream of what never was, and give it a place to be remembered.</p>
           <button className="reimagined-main-cta" type="button" onClick={start}>
-            {isDemo ? 'Return to your museum' : 'Create your museum'} <ArrowRight size={19} />
+            {isDemo ? 'Return to your museum' : PUBLIC_DEMO ? 'Explore the demo' : 'Create your museum'} <ArrowRight size={19} />
           </button>
           <span className="reimagined-hero-assurance">Your imagination is the only admission required.</span>
         </div>
@@ -183,7 +172,7 @@ export function LandingPage({ start, isDemo }: LandingPageProps) {
           <span className="reimagined-overline">THE DOORS ARE OPEN</span>
           <h2 id="landing-last-door-title">The next great discovery<br /><em>hasn't been imagined yet.</em></h2>
           <p>It could begin with you.</p>
-          <button className="reimagined-main-cta" type="button" onClick={start}>{isDemo ? 'Return to your museum' : 'Begin your collection'} <ArrowRight size={20} /></button>
+          <button className="reimagined-main-cta" type="button" onClick={start}>{isDemo ? 'Return to your museum' : PUBLIC_DEMO ? 'Explore the demo' : 'Begin your collection'} <ArrowRight size={20} /></button>
           <span className="landing-last-door-note">Create your own private museum · Begin with one idea</span>
         </div>
       </section>

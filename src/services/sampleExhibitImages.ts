@@ -5,10 +5,12 @@
  * These do not invoke Firebase or image generation at runtime.
  * Store the files under public/images/sample-exhibits/.
  */
-const DIR = '/images/sample-exhibits';
+import { publicAsset } from './publicAsset';
+
+const DIR = 'images/sample-exhibits';
 
 function imagePath(filename: string): string {
-  return `${DIR}/${encodeURIComponent(filename)}`;
+  return publicAsset(`${DIR}/${encodeURIComponent(filename)}`);
 }
 
 export const SAMPLE_EXHIBIT_IMAGES = {

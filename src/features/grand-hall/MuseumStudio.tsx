@@ -13,6 +13,8 @@ import { generateArtifactImage, deleteUnusedArtifactImages } from '../../service
 import { preloadArtworkTexture } from './scene/useSafeArtworkTexture';
 import { validateCreation } from '../../services/safety';
 
+const PUBLIC_DEMO = import.meta.env.VITE_PUBLIC_DEMO === 'true';
+
 const STYLES = ['renaissance', 'realistic', 'surreal', 'watercolor', 'illustrated', 'anime'] as const;
 type Step = 'imagine' | 'review' | 'place';
 type Draft = {
@@ -119,7 +121,7 @@ export function MuseumStudio({ world, room, slotId, onClose, onPreview, onCreate
     return GALLERY_SLOTS.filter(candidate => isCompatible(draft.type, candidate.kind) && !occupied.has(candidate.id));
   }, [draft.type, room]);
   const canPlace = !!slot && compatibleSlots.some(candidate => candidate.id === slot.id);
-  const imagesEnabled = import.meta.env.VITE_ENABLE_PAID_IMAGE_GENERATION === 'true';
+  const imagesEnabled = !PUBLIC_DEMO && import.meta.env.VITE_ENABLE_PAID_IMAGE_GENERATION === 'true';
   const [imageReady, setImageReady] = useState(false);
   const [imageError, setImageError] = useState('');
   useEffect(() => {
@@ -175,7 +177,7 @@ export function MuseumStudio({ world, room, slotId, onClose, onPreview, onCreate
   draft.idea, draft.story, draft.size, draft.brightness, draft.rotation, draft.imageUrl, onPreview]);
 
   const surprise = async () => {
-    if (busy) return;
+    if (PUBLIC_DEMO || busy) return;
     setBusy('idea');
     setNotice('');
 
@@ -226,6 +228,7 @@ export function MuseumStudio({ world, room, slotId, onClose, onPreview, onCreate
     }
   };
   const createStory = async () => {
+    if (PUBLIC_DEMO) return;
     const invalid = validateCreation(draft.idea);
     if (invalid) { setNotice(invalid); return; }
     if (busy) return;
@@ -346,13 +349,13 @@ export function MuseumStudio({ world, room, slotId, onClose, onPreview, onCreate
       <label className="provenance-field">Describe how it should look
         <textarea rows={4} maxLength={2000} value={draft.idea} onChange={event => changeAppearance(event.target.value)} placeholder="A silver cat holding an enchanted compass, marked with stars…" />
       </label>
-      <button type="button" className="provenance-secondary" onClick={() => void surprise()} disabled={!!busy}><Sparkles size={15} /> {busy === 'idea' ? 'Finding inspiration…' : 'Surprise me with an AI idea'}</button>
+      <button type="button" className="provenance-secondary" onClick={() => void surprise()} disabled={PUBLIC_DEMO || !!busy} title={PUBLIC_DEMO ? 'AI ideas are unavailable in public demo mode' : undefined}><Sparkles size={15} /> {busy === 'idea' ? 'Finding inspiration…' : 'Surprise me with an AI idea'}</button>
       <label className="provenance-field">Name <small>optional · max {MAX_EXHIBIT_TITLE_LENGTH} characters</small>
         <input value={draft.name} maxLength={MAX_EXHIBIT_TITLE_LENGTH} onChange={event => update({ name: limitExhibitTitleInput(event.target.value) })} placeholder="Leave blank for the curator to suggest" />
       </label>
-      <CuratorInferenceSelector value={inferenceMode} onChange={changeInference} disabled={!!busy} />
-      <label className="provenance-check"><input type="checkbox" checked={draft.curatorHelp} onChange={event => update({ curatorHelp: event.target.checked })} /> Let the curator write a fictional history</label>
-      <button className="provenance-primary" disabled={!!busy || !draft.idea.trim()} type="button" onClick={() => void createStory()}><WandSparkles size={16} />{busy === 'text' ? 'Writing your story…' : 'Continue with the AI curator'}</button>
+      <CuratorInferenceSelector value={inferenceMode} onChange={changeInference} disabled={PUBLIC_DEMO || !!busy} />
+      <label className="provenance-check"><input type="checkbox" checked={draft.curatorHelp} onChange={event => update({ curatorHelp: event.target.checked })} disabled={PUBLIC_DEMO || !!busy} /> Let the curator write a fictional history</label>
+      <button className="provenance-primary" disabled={PUBLIC_DEMO || !!busy || !draft.idea.trim()} type="button" onClick={() => void createStory()} title={PUBLIC_DEMO ? 'AI Curator is unavailable in public demo mode' : undefined}><WandSparkles size={16} />{busy === 'text' ? 'Writing your story…' : 'Continue with the AI curator'}</button>
       <button className="provenance-secondary" disabled={!!busy || !draft.idea.trim()} type="button" onClick={continueManually}><PencilLine size={15} /> Continue with my own words</button>
     </>}
     {draft.step === 'review' && <>
@@ -384,13 +387,14 @@ export function MuseumStudio({ world, room, slotId, onClose, onPreview, onCreate
         </div>
         <small>Unused images are removed from Storage after you place your exhibit.</small>
       </div>}
-      <button className="provenance-primary" type="button" onClick={() => void makeImage()} disabled={!imagesEnabled || !!busy}><ImageIcon size={16} />{busy === 'image' ? 'Generating your image…' : draft.imageUrl ? 'Try another image' : 'Generate image preview'}</button>
+      <button className="provenance-primary" type="button" onClick={() => void makeImage()} disabled={!imagesEnabled || !!busy} title={!imagesEnabled ? 'AI image generation is unavailable in this mode' : undefined}><ImageIcon size={16} />{busy === 'image' ? 'Generating your image…' : draft.imageUrl ? 'Try another image' : 'Generate image preview'}</button>
       {inferenceMode === 'on-device' && imagesEnabled && (
         <p className="provenance-hint" role="note">
           Image generation uses cloud AI, even when the text curator is set to On-device. Cloud charges may apply.
         </p>
       )}
-      {!imagesEnabled && <p className="provenance-hint">Image generation is currently off. Enable paid Firebase image generation when you're ready; you can still save a text-based exhibit.</p>}
+      {!imagesEnabled && <p className="provenance-hint">{PUBLIC_DEMO ? 'The public demo uses manually created exhibits; cloud image generation is disabled.' : "Image generation is currently off. Enable paid Firebase image generation when you're ready; you can still save a text-based exhibit."}</p>}
+      {notice && <p className="provenance-notice" role="status">{notice}</p>}
       <button className="provenance-primary provenance-choose-display" type="button" disabled={!!busy} onClick={() => { setNotice(''); update({ step: 'place' }); }}><Check size={16} /> {draft.type === 'painting' ? 'Choose a frame' : 'Choose where it belongs'}</button>
     </>}
     {draft.step === 'place' && <>
@@ -436,7 +440,7 @@ export function MuseumStudio({ world, room, slotId, onClose, onPreview, onCreate
       <button className="provenance-primary" type="button" disabled={!canPlace || !!busy || (!!draft.imageUrl && !imageReady)} onClick={confirm}><Check size={16} /> Place in my collection</button>
       <p className="provenance-hint">This exhibit is a draft until you confirm. Your account save is handled by the museum after placement.</p>
     </>}
-    {notice && <p className="provenance-notice" role="status">{notice}</p>}
+    {notice && draft.step !== 'review' && <p className="provenance-notice" role="status">{notice}</p>}
     <p className="provenance-hint">Your unfinished draft is preserved on this browser.</p>
   </section>;
 }

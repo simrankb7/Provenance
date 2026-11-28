@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 
 import type { Page } from '../../types/page';
+import { publicAsset } from '../../services/publicAsset';
 
 type HeaderProps = {
   page: Page;
@@ -68,7 +69,7 @@ export function Header({
         onClick={() => go(userId ? 'museum' : 'landing')}
         aria-label="Museum homepage"
       >
-        <img className="dream-brand-logo" src="/images/logo.png" alt="" aria-hidden="true" />
+        <img className="dream-brand-logo" src={publicAsset('/images/logo.png')} alt="" aria-hidden="true" />
 
         <span className="provenance-brand-copy">
           <strong>PROVENANCE</strong>
@@ -143,7 +144,7 @@ export function Header({
           className="dream-outline dream-header-action"
           onClick={onLogin}
         >
-          Log in
+          {import.meta.env.VITE_PUBLIC_DEMO === 'true' ? 'Explore demo' : 'Log in'}
           <ArrowRight size={16} />
         </button>
       )}

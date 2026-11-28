@@ -52,6 +52,7 @@ const config = {
 };
 
 export const firebaseEnabled = Boolean(
+  import.meta.env.VITE_PUBLIC_DEMO !== 'true' &&
   config.apiKey &&
   config.projectId &&
   config.appId

@@ -30,6 +30,7 @@ interface Props {
   initialCreation?: 'artifact' | 'painting' | null;
   initialRoomId?: string | null;
   saveState?: string;
+  entranceComplete?: boolean;
 }
 
 
@@ -54,7 +55,7 @@ function supportsWebGL(): boolean {
   }
 }
 
-export function Explore3DPage({ world, go, onCreate, onPatch, onRenameWorld, initialCreation, initialRoomId, saveState = '' }: Props) {
+export function Explore3DPage({ world, go, onCreate, onPatch, onRenameWorld, initialCreation, initialRoomId, saveState = '', entranceComplete = true }: Props) {
   const scenes = useMemo<MuseumSceneDefinition[]>(
     () => world
       ? world.rooms.map((room) => buildRoomScene(room, world))
@@ -531,7 +532,7 @@ export function Explore3DPage({ world, go, onCreate, onPatch, onRenameWorld, ini
             </>
           )}
 
-          {showGuide && (
+          {showGuide && entranceComplete && (
             <aside className="museum3d-help-panel" aria-label="First visitor controls">
               <button
                 type="button"

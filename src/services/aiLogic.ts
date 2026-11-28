@@ -90,6 +90,10 @@ async function requestMuseumText(
   world?: MuseumWorld,
   inferencePreference: CuratorInferenceMode = 'hybrid',
 ): Promise<AIReply> {
+  if (import.meta.env.VITE_PUBLIC_DEMO === 'true') {
+    throw new Error('The public demo does not make AI cloud requests.');
+  }
+
   if (!app) {
     throw new Error(
       'Firebase is not configured. ' +

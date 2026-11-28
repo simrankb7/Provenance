@@ -1,6 +1,7 @@
 /** Branded loading overlay for authentication and museum transitions. */
 
 import type { CSSProperties } from 'react';
+import { publicAsset } from '../services/publicAsset';
 
 /**
  * The same Provenance identity is used for the full opening and short in-app transitions.
@@ -46,7 +47,7 @@ export function BrandLoadingOverlay({
       <div className="museum-splash-logo-wrap">
         <img
           className="museum-splash-logo"
-          src="/images/logo.png"
+          src={publicAsset('/images/logo.png')}
           alt="Provenance"
           decoding="async"
           fetchPriority="high"

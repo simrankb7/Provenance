@@ -1,5 +1,6 @@
 /** Grand Hall architecture, surface finishes, gallery lighting, and wall paintings. */
 
+import { publicAsset } from '../../../services/publicAsset';
 import { fitExhibitPlaqueTitle } from '../../../services/exhibitTitles';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -1425,8 +1426,8 @@ export function MuseumArchitecture({
 
 
   const [sourceFloor, sourceStone] = useLoader(TextureLoader, [
-    '/textures/luxury-floor.png',
-    '/textures/luxury-wall.png',
+    publicAsset('/textures/luxury-floor.png'),
+    publicAsset('/textures/luxury-wall.png'),
   ]);
 
   const [floorTexture, stone] = useMemo(() => {

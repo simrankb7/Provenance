@@ -14,6 +14,7 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 .env
 .env.*
 !.env.example
+!.env.demo
 
 # Firebase local files and credentials
 .firebase/
