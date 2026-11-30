@@ -30,9 +30,13 @@ Rather than ending with a generated response, Provenance transforms creativity i
 
 Provenance uses **Firebase AI Logic** to integrate generative AI into an interactive creative environment.
 
-On compatible Chrome devices, the AI curator can prioritize **on-device inference with Gemini Nano**. When local inference is unavailable, the application can use a cloud-hosted Gemini model.
+The AI curator offers three selectable text inference modes:
 
-This hybrid approach makes it possible to support different execution environments while maintaining a consistent creative experience.
+- **On-Device Only** - Uses Gemini Nano 4 in compatible Chrome browsers without cloud fallback.
+- **Cloud Only** - Uses a cloud-hosted Gemini model for text generation.
+- **Hybrid** - Prioritizes on-device inference with Gemini Nano 4, automatically falling back to cloud inference when needed.
+
+This flexibility allows users to choose how AI powers their creative experience. Dedicated cloud-based image generation complements these capabilities by bringing imagined artifacts to life visually.
 
 Firebase Authentication, Cloud Firestore, Firebase Storage, and Firebase App Check support the full application.
 
@@ -55,17 +59,17 @@ Firebase Authentication, Cloud Firestore, Firebase Storage, and Firebase App Che
 
 ### Prerequisites
 
-- Node.js and npm
-- Google Chrome
-- A Firebase project for the full AI-powered experience
-- Gemini Nano (optional) - For on-device inference, Chrome's built-in Gemini Nano model must be enabled, downloaded, and available.
+- **Node.js and npm**
+- **Google Chrome**
+- **Firebase project** - Required for the full AI-powered experience.
+- **Gemini Nano** - Required to test on-device inference. Chrome's built-in model must be enabled, downloaded, and available. Cloud-only inference can run without it.
 
 ### Installation
 
 Clone the repository:
 
 ```bash
-https://github.com/simrankb7/Provenance.git
+git clone https://github.com/simrankb7/Provenance.git
 cd Provenance
 ```
 
@@ -89,7 +93,7 @@ Open the local address displayed in your terminal.
 
 ### Run the Full Application
 
-Configure your Firebase environment variables in your local `.env` file.
+Configure your Firebase environment variables in your local `.env` file. Refer to [`.env.example`](.env.example) for the required configuration variables.
 
 The full application uses Firebase Authentication, Cloud Firestore, Firebase Storage, Firebase App Check, and Firebase AI Logic.
 
@@ -101,9 +105,16 @@ npm run dev
 
 Open the local address displayed in your terminal.
 
-For on-device AI inference, use a compatible version of Chrome with Gemini Nano available.
+For on-device text generation, use a compatible version of Chrome with Gemini Nano enabled and available. 
 
 Cloud-based AI features may require billing and can incur usage charges.
+
+### Additional Firebase Configuration
+
+- **Firebase App Check:** When enforcement is enabled, local development requires valid App Check attestation, typically through a registered debug token. Register the token in the Firebase Console and keep it private.
+- **Firebase Storage CORS:** Configure CORS for your Storage bucket if generated artwork encounters cross-origin loading errors.
+
+These configurations are not required for the public demo.
 
 ## The Vision
 
