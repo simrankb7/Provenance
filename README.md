@@ -111,6 +111,7 @@ Cloud-based AI features may require billing and can incur usage charges.
 
 ### Additional Firebase Configuration
 
+- **Firebase Security Rules:** The repository includes Firestore ([`firestore.rules`](./firestore.rules)) and Storage ([`storage.rules`](./storage.rules)) security rules. Deploy these rules to your Firebase project before testing cloud persistence and artwork uploads.
 - **Firebase App Check:** When enforcement is enabled, local development requires valid App Check attestation, typically through a registered debug token. Register the token in the Firebase Console and keep it private.
 - **Firebase Storage CORS:** Configure CORS for your Storage bucket if generated artwork encounters cross-origin loading errors.
 
